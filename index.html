@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Půjčovna kol</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            background-color: #bcbcbc;
+            color: white;
+        }
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            background-color: #5a5a5a;
+            padding: 20px;
+
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        .header {
+            text-align: center;
+
+
+
+        }
+        .login-register {
+            display: flex;
+            justify-content: space-between;
+
+
+        }
+        .login-register a{
+            margin-left: 3em;
+        }
+        .about-section {
+            display: flex;
+            margin-top: 30px;
+            justify-content: space-between;
+        }
+        .nav{
+
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 0;
+            background-color: rgba(255, 255, 255, 0.5);
+            border-radius: 10px;
+            cursor: pointer;
+        }
+        .about-text, .about-image {
+            flex: 1;
+            padding: 10px;
+        }
+        .about-text {
+            font-size: 14px;
+            background-color: rgba(255, 255, 255, 0.5);
+            border-radius: 10px;
+            text-align: center;
+            margin-left: 50px;
+        }
+        .about-image {
+            text-align: center;
+        }
+        .about-image img {
+
+            height:400px;
+            width :400px;
+            background-color: #ccc;
+            margin-left: 50px;
+        }
+        .bikes-section {
+            text-align: center;
+            margin-top: 30px;
+            margin-bottom: 50px;
+
+
+        }
+        .bikes-list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 10px;
+
+        }
+        .bike {
+            align-items: center;
+            justify-content: center;
+            margin-top: 20px;
+        }
+        .bike a{
+
+            margin-top: 20px;
+            padding: 10px;
+            background-color: rgba(255, 255, 255, 0.5);
+            border-radius: 10px;
+            cursor: pointer;
+        }
+        .bike img{
+            margin: 20px;
+        }
+        .footer {
+            display: flex;
+            justify-content: space-around;
+            padding: 15px;
+            margin-top: 20px;
+            font-size: 14px;
+            text-align: center;
+            background-color: rgba(255, 255, 255, 0.5);
+            border-radius: 10px;
+        }
+        .title{
+            font-size: 30px;
+            font-weight: bold;
+            margin: 50px;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+        <div class="title">Půjčovan kol</div>
+        <div class="nav">
+            <div class="sumary"> <a>Přehled </a></div>
+
+        <div class="login-register">
+            <a>Přihlášení</a>
+            <a>Registrace</a>
+        </div>
+            </div>
+        </div>
+
+        <div class="about-section">
+            <div class="about-text">
+                <h2>O nás</h2>
+                <p>Lorem ipsum dolor sit amet et delectus accommodare his consul copiosae legendos at vix ad putent delectus delicata usu. Vidit dissenti eos cu eum an brute copiosae hendrerit.</p>
+            </div>
+            <div class="about-image">
+                <img src="images/DALL·E%202024-11-02%2018.02.27%20-%20An%20illustration%20of%20a%20bike%20rental%20shop%20in%20an%20outdoor%20setting.%20The%20shop%20has%20a%20welcoming%20design%20with%20a%20variety%20of%20bicycles%20displayed%20outside,%20ready%20for%20r.webp"
+                     alt="Obrázek o nás" height="100px" width="100px">
+            </div>
+        </div>
+
+        <div class="bikes-section">
+            <h2>Kola k zapůjčení</h2>
+            <div class="bikes-list">
+                <div class="bike"> <div>Kolo 1</div><img src="images/1.webp" ><div><a >Více...</a></div></div>
+                <div class="bike"><div>Kolo 2</div><img src="images/2.webp"><div><a >Více...</a></div></div>
+                <div class="bike"><div>Kolo 3</div><img src="images/3.webp"><div><a >Více...</a></div></div>
+                <div class="bike"><div>Kolo 4</div><img src="images/4.webp"><div><a >Více...</a></div></div>
+                <div class="bike"><div>Kolo 5</div><img src="images/5.webp"><div><a >Více...</a></div></div>
+                <div class="bike"><div>Kolo 6</div><img src="images/6.webp"><div><a >Více...</a></div></div>
+                <div class="bike"><div>Kolo 7</div><img src="images/7.webp"><div><a >Více...</a></div></div>
+                <div class="bike"><div>Kolo 8</div><img src="images/8.webp"><div><a >Více...</a></div></div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <div>
+                <strong>Otevírací doba</strong>
+                <p>po 9:00-17:00</p>
+                <p>út 9:00-17:00</p>
+                <p>st 9:00-17:00</p>
+                <p>čt 9:00-17:00</p>
+                <p>pá 9:00-17:00</p>
+            </div>
+            <div>
+                <strong>Adresa</strong>
+                <p>Brno-16</p>
+            </div>
+            <div>
+                <strong>Kontakty</strong>
+                <p>854 965 321</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
