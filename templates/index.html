@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="cs">
+  <head>
+    <meta charset="UTF-8" lang="cz" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="stylesheet"
+      type="text/css"
+      href="{{ url_for('static', filename='main-page.css') }}"
+    />
+    <title>Půjčovna kol</title>
+  </head>
+  <body>
+    <div class="container">
+      <!-- Header and navigation -->
+      <div class="header">
+        <div class="title">Půjčovan kol</div>
+        <div class="nav">
+          <div class="sumary"><a>Přehled</a></div>
+          <div class="login-register">
+            <a>Přihlášení</a>
+            <a>Registrace</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- About section with an image -->
+      <div class="about-section">
+        <div class="about-text">
+          <h2>O nás</h2>
+          <p>
+            Lorem ipsum dolor sit amet et delectus accommodare his consul
+            copiosae legendos at vix ad putent delectus delicata usu. Vidit
+            dissenti eos cu eum an brute copiosae hendrerit.
+          </p>
+        </div>
+        <div class="about-image">
+          <img
+            src="{{ url_for('static', filename='images/DALL·E 2024-11-02 18.02.27 - An illustration of a bike rental shop in an outdoor setting. The shop has a welcoming design with a variety of bicycles displayed outside, ready for rent.webp') }}"
+            alt="Obrázek o nás"
+            height="100px"
+            width="100px"
+          />
+        </div>
+      </div>
+
+      <!-- Bikes section with images -->
+      <div class="bikes-section">
+        <h2>Kola k zapůjčení</h2>
+        <div class="bikes-list">
+          {% for i in range(1, 9) %}
+          <div class="bike">
+            <div>Kolo {{ i }}</div>
+            <img
+              src="{{ url_for('static', filename='images/' ~ i ~ '.webp') }}"
+              alt="Bike {{ i }}"
+            />
+            <div><a>Více...</a></div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+
+      <!-- Footer section -->
+      <div class="footer">
+        <div>
+          <strong>Otevírací doba</strong>
+          <p>po 9:00-17:00</p>
+          <p>út 9:00-17:00</p>
+          <p>st 9:00-17:00</p>
+          <p>čt 9:00-17:00</p>
+          <p>pá 9:00-17:00</p>
+        </div>
+        <div>
+          <strong>Adresa</strong>
+          <p>Brno-16</p>
+        </div>
+        <div>
+          <strong>Kontakty</strong>
+          <p>854 965 321</p>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

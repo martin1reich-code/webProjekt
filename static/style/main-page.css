@@ -1,0 +1,113 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    background-color: #bcbcbc;
+    color: white;
+}
+.container {
+    width: 100%;
+    max-width: 1200px;
+    background-color: #5a5a5a;
+    padding: 20px;
+
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+.header {
+    text-align: center;
+
+
+
+}
+.login-register {
+    display: flex;
+    justify-content: space-between;
+
+
+}
+.login-register a{
+    margin-left: 3em;
+}
+.about-section {
+    display: flex;
+    margin-top: 30px;
+    justify-content: space-between;
+}
+.nav{
+
+    display: flex;
+    justify-content: space-around;
+    padding: 10px 0;
+    background-color: rgba(255, 255, 255, 0.5);
+    border-radius: 10px;
+    cursor: pointer;
+}
+.about-text, .about-image {
+    flex: 1;
+    padding: 10px;
+}
+.about-text {
+    font-size: 14px;
+    background-color: rgba(255, 255, 255, 0.5);
+    border-radius: 10px;
+    text-align: center;
+    margin-left: 50px;
+}
+.about-image {
+    text-align: center;
+}
+.about-image img {
+
+    height:400px;
+    width :400px;
+    background-color: #ccc;
+    margin-left: 50px;
+}
+.bikes-section {
+    text-align: center;
+    margin-top: 30px;
+    margin-bottom: 50px;
+
+
+}
+.bikes-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 10px;
+
+}
+.bike {
+    align-items: center;
+    justify-content: center;
+    margin-top: 20px;
+}
+.bike a{
+
+    margin-top: 20px;
+    padding: 10px;
+    background-color: rgba(255, 255, 255, 0.5);
+    border-radius: 10px;
+    cursor: pointer;
+}
+.bike img{
+    margin: 20px;
+}
+.footer {
+    display: flex;
+    justify-content: space-around;
+    padding: 15px;
+    margin-top: 20px;
+    font-size: 14px;
+    text-align: center;
+    background-color: rgba(255, 255, 255, 0.5);
+    border-radius: 10px;
+}
+.title{
+    font-size: 30px;
+    font-weight: bold;
+    margin: 50px;
+}
