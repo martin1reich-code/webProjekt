@@ -1,0 +1,45 @@
+{% extends '__main.html' %}
+
+  {% block content %}
+    <div>
+
+
+      <div class="about-section">
+        <div class="about-text">
+          <h2>O nás</h2>
+          <p>
+            Jsme odborná půjčovna kol v České republice. copiosae legendos at
+            vix ad putent delectus delicata usu. Vidit dissenti eos cu eum an
+            brute copiosae hendrerit.
+          </p>
+        </div>
+        <div class="about-image">
+          <img
+            src="{{ url_for('static', filename='images/bike rental shop.webp') }}"
+            alt="Obrázek o nás"
+            height="100px"
+            width="100px"
+          />
+        </div>
+      </div>
+
+      <div class="bikes-section">
+        <h2>Kola k zapůjčení</h2>
+        <div class="bikes-list">
+          {% for i in range(1, 9) %}
+          <div class="bike">
+            <div>Kolo {{ i }}</div>
+            <img
+              src="{{ url_for('static', filename='images/' ~ i ~ '.webp') }}"
+              alt="Bike {{ i }}"
+            />
+            <div><a href="/bikeDetail">Více...</a></div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+
+
+    </div>
+  {% endblock %}
+
