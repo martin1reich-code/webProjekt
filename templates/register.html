@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link
+    rel="stylesheet"
+    type="text/css"
+    href="{{url_for('static', filename='style/register.css')}}"
+  />
+    <title>Registrace</title>
+  </head>
+  <body>
+    <div class="container">
+      <h1>Vytvořit uzivatele</h1>
+      <div>
+        <form action="/register" method="post" class="register">
+          <div class="form-group">
+            <label for="jmeno">Jméno:</label>
+            <input type="text" id="jmeno" name="jmeno" required />
+          </div>
+
+          <div class="form-group">
+            <label for="prijmeni">Příjmení:</label>
+            <input type="text" id="prijmeni" name="prijmeni" required />
+          </div>
+
+          <div class="form-group">
+            <label for="login">Login:</label>
+            <input type="text" id="login" name="login" required />
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" required />
+          </div>
+
+          <div class="form-group">
+            <label for="cislo_telefonu">Číslo telefonu:</label>
+            <input
+              type="tel"
+              id="cislo_telefonu"
+              name="cislo_telefonu"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="heslo">Heslo:</label>
+            <input type="password" id="heslo" name="heslo" required />
+          </div>
+
+          </div>
+          <br /><br />
+          <button type="submit">Potvrdit</button>
+          <br />
+          <a href="{{url_for('home')}}" class="button">Go back</a>
+        </form>
+      </div>
+    </div>
+  </body>
+</html>
