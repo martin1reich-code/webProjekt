@@ -13,6 +13,7 @@
     />
   </head>
   <body>
+    {% block navbar %}
     <div class="container">
       <div class="header">
         <div class="title">Půjčovan kol</div>
@@ -24,7 +25,7 @@
           </div>
         </div>
       </div>
-
+      {% endblock navbar %} {% block content %}
       <div class="about-section">
         <div class="about-text">
           <h2>O nás</h2>
@@ -79,5 +80,6 @@
         </div>
       </div>
     </div>
+    {% endblock content %}
   </body>
 </html>
