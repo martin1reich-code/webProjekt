@@ -18,8 +18,12 @@ body {
 .header {
     text-align: center;
 
-
-
+}
+.nav1{
+    display: flex;
+}
+.sumary{
+    margin-left: 40px;
 }
 .login-register {
     display: flex;
@@ -43,6 +47,11 @@ body {
     background-color: rgba(255, 255, 255, 0.5);
     border-radius: 10px;
     cursor: pointer;
+}
+.nav a{
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
 }
 .about-text, .about-image {
     flex: 1;
@@ -92,6 +101,9 @@ body {
     background-color: rgba(255, 255, 255, 0.5);
     border-radius: 10px;
     cursor: pointer;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
 }
 .bike img{
     margin: 20px;

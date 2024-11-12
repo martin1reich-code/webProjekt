@@ -30,6 +30,13 @@ def register():
         return redirect('/')
 
     return render_template('register.html')
+@app.route('/bikes')
+def bikes():
+    return render_template('bikes.html')
+
+@app.route('/bikeDetail')
+def bikeDetail():
+    return render_template('bikeDetail.html')
 
 if __name__ == '__main__':
     app.run(debug=True)

@@ -51,6 +51,18 @@ body {
     align-items: center;
     
 }
-.container{
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+    background-color: #5a5a5a;
+    padding: 20px;
     text-align: center;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    height: 100%;
+
+}
+.table{
+    display: flex;
+    justify-content: center;
 }
