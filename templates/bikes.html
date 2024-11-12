@@ -1,0 +1,19 @@
+{% extends 'index.html' %}
+
+  {% block content %}
+<div class="bikes-section">
+        <h2>Kola k zapůjčení</h2>
+        <div class="bikes-list">
+          {% for i in range(1, 9) %}
+          <div class="bike">
+            <div>Kolo {{ i }}</div>
+            <img
+              src="{{ url_for('static', filename='images/' ~ i ~ '.webp') }}"
+              alt="Bike {{ i }}"
+            />
+            <div><a href="/bikeDetail">Více...</a></div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+{% endblock %}
