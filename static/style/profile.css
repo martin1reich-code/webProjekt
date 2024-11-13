@@ -1,0 +1,38 @@
+main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  #profile-container {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+  }
+
+  #profile-image {
+    border-radius: 50%;
+    margin-right: 20px;
+  }
+
+  #upload-btn {
+    background-color: #4caf50;
+    color: #ffffff;
+    padding: 10px 20px;
+    font-size: 16px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-top: 10px;
+    display: inline-block;
+  }
+
+  #file-input {
+    display: none;
+  }
+
+  #user-details {
+    display: flex;
+    flex-direction: column;
+    max-width: 400px;
+  }
