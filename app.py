@@ -15,8 +15,7 @@ def login():
     if request.method == 'POST':
         username = request.form.get('username')
         password = request.form.get('password')
-
-    return render_template('bikeState')
+        return redirect('/')
 
 @app.route("/register" ,methods=['GET', 'POST'])
 def register():

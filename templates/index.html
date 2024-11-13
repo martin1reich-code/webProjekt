@@ -24,9 +24,9 @@
         <div class="title">Půjčovan kol</div>
         <div class="nav">
           <div class="nav1">
-          <div class="sumary"><a href="/">Přehled</a></div>
-          <div class="sumary"><a href="/bikes">Kola k zapůjčení</a></div>
-            </div>
+            <div class="sumary"><a href="/">Přehled</a></div>
+            <div class="sumary"><a href="/bikes">Kola k zapůjčení</a></div>
+          </div>
           <div class="login-register">
             <a href="javascript:void(0);" onclick="openLoginModal()"> Login </a>
             <a href="{{ url_for('register') }}">Registrace</a>
@@ -34,45 +34,43 @@
         </div>
       </div>
       <div>
-      {% endblock navbar %} {% block content %}
-      <div class="about-section">
-        <div class="about-text">
-          <h2>O nás</h2>
-          <p>
-            Jsme odborná půjčovna kol v České republice. copiosae legendos at
-            vix ad putent delectus delicata usu. Vidit dissenti eos cu eum an
-            brute copiosae hendrerit.
-          </p>
-        </div>
-        <div class="about-image">
-          <img
-            src="{{ url_for('static', filename='images/DALL·E 2024-11-02 18.02.27 - An illustration of a bike rental shop in an outdoor setting. The shop has a welcoming design with a variety of bicycles displayed outside, ready for rent.webp') }}"
-            alt="Obrázek o nás"
-            height="100px"
-            width="100px"
-          />
-        </div>
-      </div>
-
-      <div class="bikes-section">
-        <h2>Kola k zapůjčení</h2>
-        <div class="bikes-list">
-          {% for i in range(1, 9) %}
-          <div class="bike">
-            <div>Kolo {{ i }}</div>
-            <img
-              src="{{ url_for('static', filename='images/' ~ i ~ '.webp') }}"
-              alt="Bike {{ i }}"
-            />
-            <div><a href="/bikeDetail">Více...</a></div>
+        {% endblock navbar %} {% block content %}
+        <div class="about-section">
+          <div class="about-text">
+            <h2>O nás</h2>
+            <p>
+              Jsme odborná půjčovna kol v České republice. copiosae legendos at
+              vix ad putent delectus delicata usu. Vidit dissenti eos cu eum an
+              brute copiosae hendrerit.
+            </p>
           </div>
-          {% endfor %}
+          <div class="about-image">
+            <img
+              src="{{ url_for('static', filename='images/DALL·E 2024-11-02 18.02.27 - An illustration of a bike rental shop in an outdoor setting. The shop has a welcoming design with a variety of bicycles displayed outside, ready for rent.webp') }}"
+              alt="Obrázek o nás"
+              height="100px"
+              width="100px"
+            />
+          </div>
+        </div>
+
+        <div class="bikes-section">
+          <h2>Kola k zapůjčení</h2>
+          <div class="bikes-list">
+            {% for i in range(1, 9) %}
+            <div class="bike">
+              <div>Kolo {{ i }}</div>
+              <img
+                src="{{ url_for('static', filename='images/' ~ i ~ '.webp') }}"
+                alt="Bike {{ i }}"
+              />
+              <div><a href="/bikeDetail">Více...</a></div>
+            </div>
+            {% endfor %}
+          </div>
         </div>
       </div>
-
-    </div>
-    {% endblock content %}
-  {% block footer %}
+      {% endblock content %} {% block footer %}
       <div class="footer">
         <div>
           <strong>Otevírací doba</strong>
@@ -92,6 +90,38 @@
         </div>
       </div>
       {% endblock footer %}
-  </div>
+    </div>
+    <div id="loginModal" class="modal">
+      <div class="modal-content">
+        <span class="close" onclick="closeLoginModal()">&times;</span>
+        <h2>Login</h2>
+        <form action="{{ url_for('login') }}" method="post">
+          <label for="username">Username:</label>
+          <input type="text" id="username" name="username" required />
+
+          <label for="password">Password:</label>
+          <input type="password" id="password" name="password" required />
+
+          <button type="submit">Login</button>
+        </form>
+      </div>
+    </div>
+    <script>
+      function openLoginModal() {
+        document.getElementById("loginModal").style.display = "block";
+      }
+
+      function closeLoginModal() {
+        document.getElementById("loginModal").style.display = "none";
+      }
+
+      // Close modal when clicking outside
+      window.onclick = function (event) {
+        var modal = document.getElementById("loginModal");
+        if (event.target === modal) {
+          closeLoginModal();
+        }
+      };
+    </script>
   </body>
 </html>
