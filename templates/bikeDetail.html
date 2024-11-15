@@ -1,3 +1,8 @@
+<link
+      rel="stylesheet"
+      type="text/css"
+      href="{{ url_for('static', filename='style/bikeDetail.css') }}"
+    />
 {% extends 'index.html' %}
 
   {% block content %}
@@ -8,17 +13,42 @@
         <p>{{ bike['Description'] }}</p>
     </div>
 
-    <div class="bike">
+    <div style="margin-right: 50px" class="bike">
         <img src="{{ url_for('static', filename=bike['Image']) }}" alt="Bike {{ bike['Name'] }}">
 
     </div>
 </div>
 
-<div class="review">
-    <h2>Recenze uživatelů</h2>
+<h2 style="margin-left: 100px">Recenze uživatelů</h2>
+<div class="review about-text">
+
     <div>
         <p>Recenze 1: Výborné kolo, doporučuji!</p>
         <p>Recenze 2: Skvělé pro horskou jízdu.</p>
     </div>
+</div >
+
+<h2 style="margin-left: 100px">Zapůjčení kola</h2>
+<div  class="about-text rent ">
+<div class="rent-items">
+    <form class="fform" action="/submit" method="POST">
+        <div class="formT">
+            <label for="od">od:</label>
+            <input type="text" id="od" name="od" required />
+        </div>
+        <div class="formT">
+            <label for="do">od:</label>
+            <input type="text" id="do" name="do" required />
+        </div>
+    <div class="pad formT">
+    <label  for="options">Vyberte možnost platby:</label>
+    <select  name="options" id="options">
+        <option value="option1">hotově</option>
+        <option value="option2">kartou</option>
+    </select>
+    </div>
+    <button  type="submit">Odeslat</button>
+</form>
+</div>
 </div>
 {% endblock %}

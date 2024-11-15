@@ -45,7 +45,7 @@ def bikes():
 
 
 
-@app.route('/bikeDetail/<int:bike_id>')
+@app.route('/bikeDetail/<int:bike_id>',methods=['GET', 'POST'])
 def bikeDetail(bike_id):
     db = get_db()
     bike = db.execute(
@@ -55,6 +55,7 @@ def bikeDetail(bike_id):
 
     if bike is None:
         return "Kolo nenalezeno"
+
 
     return render_template('bikeDetail.html', bike=bike)
 

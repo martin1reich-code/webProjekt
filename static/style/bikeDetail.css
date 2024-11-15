@@ -1,0 +1,61 @@
+.review{
+    padding-top: 20px;
+}
+.rent{
+    display: flex;
+
+}
+
+.rent-items{
+    margin-left: 100px;
+    justify-content: space-around;
+}
+.fform{
+    display: flex;
+    justify-content: space-around;
+}
+.formT{
+    display: flex;
+    justify-content: space-around;
+    padding-bottom: 20px;
+}
+
+/* Obecný styl pro formulář */
+form {
+    text-align: left; /* Zajistí zarovnání textu a prvků doleva */
+    margin-left: 0;   /* Přisune formulář k levému okraji */
+    padding: 10px;    /* Přidá trochu prostoru uvnitř formuláře */
+    width: 300px;     /* Nastaví šířku formuláře, pokud je třeba */
+}
+
+/* Styl pro každou skupinu prvků */
+
+
+/* Styl pro popisky (label) */
+label {
+    display: block; /* Zajistí, že každý label bude na vlastním řádku */
+    margin-bottom: 5px; /* Přidá mezeru mezi popiskem a vstupním polem */
+    font-weight: bold; /* Zvýrazní text */
+}
+
+
+
+/* Styl pro tlačítko */
+button {
+    background-color: #007BFF; /* Modré pozadí */
+    color: white;             /* Bílý text */
+    border: none;             /* Žádné orámování */
+    padding: 10px;            /* Vnitřní prostor */
+    border-radius: 4px;       /* Zaoblené rohy */
+    cursor: pointer;          /* Ukazatel myši změní na ručku */
+    width: 100px;              /* Tlačítko zabere plnou šířku formuláře */
+}
+
+/* Styl tlačítka při najetí myší */
+button:hover {
+    background-color: #0056b3; /* Tmavší modrá při najetí */
+}
+.pad{
+    padding-bottom: 20px;
+
+}
