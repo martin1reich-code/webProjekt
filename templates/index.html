@@ -46,7 +46,7 @@
           </div>
           <div class="about-image">
             <img
-              src="{{ url_for('static', filename='images/DALL·E 2024-11-02 18.02.27 - An illustration of a bike rental shop in an outdoor setting. The shop has a welcoming design with a variety of bicycles displayed outside, ready for rent.webp') }}"
+              src="{{ url_for('static', filename='images/DALL·E 2024-11-02 18.02.27 - An illustration of a bike rental shop in an outdoor setting. The shop has a welcoming design with a variety of bicycles displayed outside, ready for r.webp') }}"
               alt="Obrázek o nás"
               height="100px"
               width="100px"
@@ -55,19 +55,17 @@
         </div>
 
         <div class="bikes-section">
-          <h2>Kola k zapůjčení</h2>
-          <div class="bikes-list">
-            {% for i in range(1, 9) %}
-            <div class="bike">
-              <div>Kolo {{ i }}</div>
-              <img
-                src="{{ url_for('static', filename='images/' ~ i ~ '.webp') }}"
-                alt="Bike {{ i }}"
-              />
-              <div><a href="/bikeDetail">Více...</a></div>
+            <h2>Kola k zapůjčení</h2>
+            <div class="bikes-list">
+                {% for bike in bikes %}
+                <div class="bike">
+                    <div>{{ bike['Name'] }}</div>
+                    <img src="{{ url_for('static', filename=bike['Image']) }}" alt="Bike {{ bike['Name'] }}">
+
+                    <div><a href="/bikeDetail/{{ bike['ID_bike'] }}">Více...</a></div>
+                </div>
+                {% endfor %}
             </div>
-            {% endfor %}
-          </div>
         </div>
       </div>
       {% endblock content %} {% block footer %}

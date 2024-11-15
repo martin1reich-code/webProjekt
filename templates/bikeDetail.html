@@ -2,37 +2,23 @@
 
   {% block content %}
 <div class="about-section">
-        <div class="about-text">
-          <h2>Kolo x</h2>
-          <p>
-             copiosae legendos at
-            vix ad putent delectus delicata usu. Vidit dissenti eos cu eum an
-            brute copiosae hendrerit.
-          </p>
-        </div>
-
-          <div class="bike">
-
-            <img src="static/images/1.webp" alt="kolo">
-
-          </div>
-
-
-        </div>
-<div class="review ">
-        <h2>Recenze uživatelů</h2>
-  <div>
-        <p>
-             copiosae legendos at
-            vix ad putent delectus delicata usu. Vidit dissenti eos cu eum an
-            brute copiosae hendrerit.
-          </p>
-        <p>
-             copiosae legendos at
-            vix ad putent delectus delicata usu. Vidit dissenti eos cu eum an
-            brute copiosae hendrerit.
-          </p>
+    <div class="about-text">
+        <h2>{{ bike['Name'] }}</h2>
+        <p>Rok výroby: {{ bike['Year'] }}</p>
+        <p>{{ bike['Description'] }}</p>
     </div>
-      </div>
-      </div>
+
+    <div class="bike">
+        <img src="{{ url_for('static', filename=bike['Image']) }}" alt="Bike {{ bike['Name'] }}">
+
+    </div>
+</div>
+
+<div class="review">
+    <h2>Recenze uživatelů</h2>
+    <div>
+        <p>Recenze 1: Výborné kolo, doporučuji!</p>
+        <p>Recenze 2: Skvělé pro horskou jízdu.</p>
+    </div>
+</div>
 {% endblock %}

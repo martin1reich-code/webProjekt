@@ -69,4 +69,18 @@ CREATE TABLE History (
     ID_rental INTEGER NOT NULL,
     FOREIGN KEY (ID_rental) REFERENCES Rental(ID_rental)
 );
+INSERT INTO User (ID_user, Username, Password, Role, Name, Surname, Email, Phone) VALUES
+(1, 'john_doe', 'password123', 'customer', 'John', 'Doe', 'john.doe@example.com', '123456789'),
+(2, 'jane_smith', 'securepassword', 'employee', 'Jane', 'Smith', 'jane.smith@example.com', '987654321');
 
+INSERT INTO Bike (ID_bike, Name, Year, Description, Status, Image) VALUES
+(1, 'Mountain Explorer', 2020, 'Robustní horské kolo vhodné pro terénní jízdu.', 'Available', 'images/1.webp'),
+(2, 'City Cruiser', 2019, 'Lehké městské kolo pro každodenní dopravu.', 'Available', 'images/2.webp'),
+(3, 'Road Racer', 2021, 'Kolo navržené pro rychlou jízdu na silnici.', 'Rented', 'images/3.webp'),
+(4, 'Hybrid Commuter', 2022, 'Univerzální kolo kombinující vlastnosti silničních a horských kol.', 'Available', 'images/4.webp'),
+(5, 'Electric Dream', 2023, 'Moderní elektrické kolo pro snadnou a rychlou jízdu.', 'Under Maintenance', 'images/5.webp'),
+(6, 'BMX Stunt', 2018, 'Kolo určené pro triky a akrobatické jízdy.', 'Available', 'images/6.webp'),
+(7, 'Touring Companion', 2020, 'Spolehlivé kolo pro dlouhé výlety.', 'Available', 'images/7.webp'),
+(8, 'Kids Fun Bike', 2021, 'Bezpečné a snadno ovladatelné dětské kolo.', 'Available', 'images/8.webp');
+
+--flask init-db

@@ -1,6 +1,9 @@
 from flask import Flask, render_template,url_for,request,redirect
 from flask_bootstrap import Bootstrap
 from database import database
+from database.database import get_db
+from servis.bike_servis import Bike
+
 app = Flask(__name__)
 app.config['DEBUG'] = True
 app.config.from_object('config')
@@ -8,7 +11,8 @@ database.init_app(app)
 
 @app.route("/")
 def home():
-    return render_template('index.html')
+    bikes = Bike.get_all()
+    return render_template('index.html', bikes=bikes)
 
 @app.route("/bikestate")
 def bikeState():
@@ -35,11 +39,25 @@ def register():
     return render_template('register.html')
 @app.route('/bikes')
 def bikes():
-    return render_template('bikes.html')
+    bikes=Bike.get_all()
+    return render_template('bikes.html', bikes=bikes)
 
-@app.route('/bikeDetail')
-def bikeDetail():
-    return render_template('bikeDetail.html')
+
+
+
+@app.route('/bikeDetail/<int:bike_id>')
+def bikeDetail(bike_id):
+    db = get_db()
+    bike = db.execute(
+        "SELECT ID_bike, Name, Description, Year, Image FROM Bike WHERE ID_bike = ?",
+        (bike_id,)
+    ).fetchone()
+
+    if bike is None:
+        return "Kolo nenalezeno"
+
+    return render_template('bikeDetail.html', bike=bike)
+
 
 @app.route("/profile", methods=['GET', 'POST'])
 def update_profile():
