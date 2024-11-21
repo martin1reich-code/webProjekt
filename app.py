@@ -1,7 +1,8 @@
-from flask import Flask, render_template,url_for,request,redirect
+from flask import Flask, render_template,url_for,request,redirect,flash
 from flask_bootstrap import Bootstrap
 from database import database
 from database.database import get_db
+from servis.bikeDetail_servis import BikeDetail
 from servis.bike_servis import Bike
 
 app = Flask(__name__)
@@ -46,18 +47,24 @@ def bikes():
 
 
 @app.route('/bikeDetail/<int:bike_id>',methods=['GET', 'POST'])
-def bikeDetail(bike_id):
-    db = get_db()
-    bike = db.execute(
-        "SELECT ID_bike, Name, Description, Year, Image FROM Bike WHERE ID_bike = ?",
-        (bike_id,)
-    ).fetchone()
+def bikeDetail_page(bike_id):
 
-    if bike is None:
-        return "Kolo nenalezeno"
+    bike = BikeDetail.get_bike_by_id(bike_id)
 
+   #new_transaction_form = forms.NewTransactionForm(request.form, transaction_types, transaction_categories)
 
-    return render_template('bikeDetail.html', bike=bike)
+    if request.method == 'POST':
+        BikeDetail.insert_transaction(stratDate=request.form['od'],
+                                      endDate=request.form['do'],
+                                      PaymentMethod=request.form['options'],
+                                      Price=bike['Price'],
+                                      id_user=1,
+                                      id_bike=bike_id
+                                      )
+        flash('✅ Půjčka zarezervována', 'success')
+        return redirect(url_for('bikeDetail_page', bike_id=bike_id))
+
+    return render_template('bikeDetail.html',bike=bike)
 
 
 @app.route("/profile", methods=['GET', 'POST'])

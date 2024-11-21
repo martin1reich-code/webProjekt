@@ -4,6 +4,7 @@
       href="{{ url_for('static', filename='style/bikeDetail.css') }}"
     />
 {% extends 'index.html' %}
+{% from 'macros/form.html' import form_field, form_inline_field, form_submit with context %}
 
   {% block content %}
 <div class="about-section">
@@ -31,7 +32,7 @@
 <h2 style="margin-left: 100px">Zapůjčení kola</h2>
 <div  class="about-text rent ">
 <div class="rent-items">
-    <form class="fform" action="/submit" method="POST">
+    <form class="fform" action="/bikeDetail/{{ bike['ID_bike'] }}" method="POST">
         <div class="formT">
             <label for="od">od:</label>
             <input type="text" id="od" name="od" required />
@@ -43,12 +44,12 @@
     <div class="pad formT">
     <label  for="options">Vyberte možnost platby:</label>
     <select  name="options" id="options">
-        <option value="option1">hotově</option>
-        <option value="option2">kartou</option>
+        <option value="cash">hotově</option>
+        <option value="card">kartou</option>
     </select>
     </div>
     <button  type="submit">Odeslat</button>
-</form>
+    </form>
 </div>
 </div>
 {% endblock %}
