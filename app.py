@@ -61,6 +61,7 @@ def bikeDetail_page(bike_id):
                                       id_user=1,
                                       id_bike=bike_id
                                       )
+
         flash('✅ Půjčka zarezervována', 'success')
         return redirect(url_for('bikeDetail_page', bike_id=bike_id))
 
