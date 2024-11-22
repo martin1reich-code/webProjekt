@@ -1,0 +1,41 @@
+<link
+      rel="stylesheet"
+      type="text/css"
+      href="{{ url_for('static', filename='style/bikeDetail.css') }}"
+    />
+{% extends 'index.html' %}
+{% from 'macros/form.html' import form_field, form_inline_field, form_submit with context %}
+
+{% block content %}
+<div class="pad">
+
+
+
+<div class="pad">
+    <h2>Požadavek servisu</h2>
+
+
+<div class="about-text ">
+<form class="fform" action="/servis" method="POST">
+        <div class="formT">
+            <label for="id_kola_pozadavek_servis">id_kola:</label>
+            <input type="text" id="id_kola_pozadavek_servis" name="id_kola_pozadavek_servis" required />
+        </div>
+
+
+
+        <div class=" formT" style="margin-left: 8em">
+        <label for="Popis">Popis:</label>
+        <textarea id="Popis" name="Popis" rows="5" cols="40" placeholder="Popis..."></textarea>
+            </div>
+
+
+
+    <button  type="submit">Odeslat</button>
+    </form>
+</div>
+    </div>
+
+
+
+{% endblock %}

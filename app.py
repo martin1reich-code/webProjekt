@@ -1,9 +1,13 @@
+from xml.etree.ElementTree import tostring
+
 from flask import Flask, render_template,url_for,request,redirect,flash
 from flask_bootstrap import Bootstrap
 from database import database
 from database.database import get_db
 from servis.bikeDetail_servis import BikeDetail
 from servis.bike_servis import Bike
+from servis.employe_servis import Employe
+from datetime import datetime
 
 app = Flask(__name__)
 app.config['DEBUG'] = True
@@ -87,5 +91,38 @@ def update_profile():
             password=new_password
         )
     return render_template('profile.html')
+
+@app.route("/servis", methods=['GET', 'POST'])
+def servis_page():
+    if request.method == 'POST':
+        Employe.insert_servi_reques(ProblemDescription=request.form['Popis'],
+                                    RequestDate=datetime.now(),
+                                    ID_bike=request.form['id_kola_pozadavek_servis'],
+                                    )
+
+        flash('✅ Požadavek na servis uspěšně odeslán', 'success')
+        return redirect(url_for('servis_page'))
+
+
+
+    return render_template('servis.html')
+@app.route("/kontrola", methods=['GET', 'POST'])
+def maintance_page():
+    if request.method == 'POST':
+        Employe.insert_maintance(
+                                 Description=request.form['Komentař'],
+                                 State=request.form['options'],
+                                 date=datetime.now(),
+                                 ID_servis=request.form['id_pžadavku']
+                                    )
+
+        flash('✅ kontrola zadana', 'success')
+        return redirect(url_for('maintance_page'))
+    return render_template('maintenance.html')
+
+@app.route("/history", methods=['GET', 'POST'])
+def history_page():
+
+    return render_template('history.html')
 if __name__ == '__main__':
     app.run(debug=True)

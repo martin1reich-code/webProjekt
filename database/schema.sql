@@ -50,6 +50,7 @@ CREATE TABLE Servis_Request (
 CREATE TABLE Maintenance (
     ID_maintenance INTEGER PRIMARY KEY AUTOINCREMENT,
     Description TEXT NOT NULL,
+    State TEXT NOT NULL,
     Date DATE NOT NULL,
     ID_servis INTEGER NOT NULL,
     FOREIGN KEY (ID_servis) REFERENCES Servis_Request(ID_servis)

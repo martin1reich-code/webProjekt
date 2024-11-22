@@ -1,0 +1,39 @@
+<link
+      rel="stylesheet"
+      type="text/css"
+      href="{{ url_for('static', filename='style/bikeDetail.css') }}"
+    />
+{% extends 'index.html' %}
+{% from 'macros/form.html' import form_field, form_inline_field, form_submit with context %}
+
+{% block content %}
+<div class="pad">
+    <h2>Kontrola</h2>
+<div class="about-text ">
+<form class="fform" action="/kontrola" method="POST">
+
+
+        <div class="formT">
+            <label for="id_pžadavku">id_pžadavku:</label>
+            <input type="text" id="id_pžadavku" name="id_pžadavku" required />
+        </div>
+
+    <div class=" formT">
+    <label  for="options">Stav kola:</label>
+    <select  name="options" id="options">
+        <option value="Bez poškození">Bez poškození</option>
+        <option value="Oděrky">Oděrky</option>
+        <option value="Vážné poškození">Vážné poškození</option>
+    </select>
+    </div>
+
+        <div class=" formT" style="margin-left: 8em">
+        <label for="Komentař">Komentař:</label>
+        <textarea id="Komentař" name="Komentař" rows="5" cols="40" placeholder="Komentař..."></textarea>
+            </div>
+
+    <button  type="submit">Odeslat</button>
+    </form>
+</div>
+    </div>
+{% endblock %}

@@ -19,6 +19,9 @@
   </head>
   <body>
     {% block navbar %}
+
+
+
     <div class="container">
       <div class="header">
         <div class="title">Půjčovan kol</div>
@@ -26,6 +29,15 @@
           <div class="nav1">
             <div class="sumary"><a href="/">Přehled</a></div>
             <div class="sumary"><a href="/bikes">Kola k zapůjčení</a></div>
+            <div class="sumary" onclick="servisBar()">
+                  <a>servis</a>
+            </div>
+            <div class="servis_slider" id="servis_slider">
+            <div class="sumary"><a href="/servis">Požadavek na Servis</a></div>
+            <div class="sumary"><a href="/kontrola">Kontrola</a></div>
+            <div class="sumary"><a href="/history">Historie</a></div>
+              </div>
+
           </div>
           <div class="login-register">
             <a href="javascript:void(0);" onclick="openLoginModal()"> Login </a>
@@ -118,7 +130,10 @@
         if (event.target === modal) {
           closeLoginModal();
         }
-      };
+      }
+      function servisBar() {
+        document.getElementById('servis_slider').classList.toggle('visible')
+      } ;
     </script>
   </body>
 </html>

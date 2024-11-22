@@ -125,3 +125,40 @@ body {
     font-weight: bold;
     margin: 50px;
 }
+.pad{
+    padding-top: 2em;
+
+}
+
+.flash-messages div {
+    padding: 1em 2em;
+    font-weight: bold;
+}
+
+.flash-messages .error {
+    background: #ffcccc;
+}
+
+.flash-messages .success {
+    background: #ccffcc;
+}
+
+.flash-messages .warning {
+    background: #ffffcc;
+}
+
+.flash-messages .info {
+    background: #ccccff;
+}
+
+
+.servis_slider{
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    margin-top: -10em;
+    padding-top: 10em;
+}
+.servis_slider.visible {
+  display: flex; /* Změna na flexbox pro viditelnost */
+}
