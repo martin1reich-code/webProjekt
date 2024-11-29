@@ -162,3 +162,23 @@ body {
 .servis_slider.visible {
   display: flex; /* Změna na flexbox pro viditelnost */
 }
+.table-history {
+    border-collapse: collapse; /* Spojí okraje buněk */
+    width: 50%; /* Nastaví šířku tabulky */
+    justify-content:  center;
+    margin: auto;
+    border-collapse: collapse;"
+}
+
+.table-history th, .table-history td {
+    border: 1px solid black; /* Černá mřížka kolem buněk */
+    padding: 8px; /* Vnitřní okraje pro lepší čitelnost */
+
+    text-align: center;
+}
+
+.table-history th {
+    background-color: black; /* Světle šedé pozadí pro hlavičku */
+    font-weight: bold; /* Zvýraznění písma ve hlavičce */
+
+}

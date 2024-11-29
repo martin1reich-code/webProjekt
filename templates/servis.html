@@ -34,6 +34,37 @@
     <button  type="submit">Odeslat</button>
     </form>
 </div>
+    <br>
+    <div class="about-text ">
+{%for one in table%}
+        <table class="table-history">
+    <!-- Hlavička tabulky -->
+    <thead>
+        <tr>
+            <th>ID Servis</th>
+            <th>Popis problému</th>
+            <th>Datum žádosti</th>
+            <th>ID kola</th>
+            <th>Stav</th>
+        </tr>
+    </thead>
+    <!-- Tělo tabulky -->
+    <tbody>
+
+        <tr>
+            <td>{{ one['ID_servis'] }}</td>
+            <td>{{ one['ProblemDescription'] }}</td>
+            <td>{{ one['RequestDate'] }}</td>
+            <td>{{ one['ID_bike'] }}</td>
+            <td>{{ one['State'] }}</td>
+        </tr>
+    </tbody>
+</table>
+        {%endfor%}
+
+
+
+    </div>
     </div>
 
 

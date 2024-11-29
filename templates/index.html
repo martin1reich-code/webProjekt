@@ -22,7 +22,7 @@
     messages %}
     <div class="flash-messages">
       {% for category, message in messages %}
-      <div class="flash flash-{{ category }}">{{ message }}</div>
+      <div class="flash flash-{{ category }} ">{{ message }}</div>
       {% endfor %}
     </div>
     {% endif %} {% endwith %} {% block navbar %}
@@ -34,13 +34,17 @@
           <div class="nav1">
             <div class="sumary"><a href="/">Přehled</a></div>
             <div class="sumary"><a href="/bikes">Kola k zapůjčení</a></div>
-            <div class="sumary" onclick="servisBar()">
-              <a>servis</a>
-            </div>
-            <div class="servis_slider" id="servis_slider">
-              <div class="sumary">
-                <a href="/servis">Požadavek na Servis</a>
+            {% if session['Role'] == 'employee' %}
+              <div class="sumary" onclick="servisBar()">
+                <a>servis</a>
               </div>
+            {% endif %}
+            <div class="servis_slider" id="servis_slider">
+
+                <div class="sumary">
+                  <a href="/servis">Požadavek na Servis</a>
+                </div>
+
               <div class="sumary"><a href="/kontrola">Kontrola</a></div>
               <div class="sumary"><a href="/history">Historie</a></div>
             </div>
@@ -58,6 +62,10 @@
       </div>
       <div>
         {% endblock navbar %} {% block content %}
+
+
+
+
         <div class="about-section">
           <div class="about-text">
             <h2>O nás</h2>

@@ -44,6 +44,7 @@ CREATE TABLE Servis_Request (
     ProblemDescription TEXT NOT NULL,
     RequestDate DATE NOT NULL,
     ID_bike INTEGER NOT NULL,
+    State text,
     FOREIGN KEY (ID_bike) REFERENCES Bike(ID_bike)
 );
 

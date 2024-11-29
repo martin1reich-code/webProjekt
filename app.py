@@ -2,6 +2,8 @@ from xml.etree.ElementTree import tostring
 
 from flask import Flask, render_template,url_for,request,redirect,flash,session
 from flask_bootstrap import Bootstrap
+
+import forms
 from database import database
 from database.database import get_db
 from servis.bikeDetail_servis import BikeDetail
@@ -9,6 +11,9 @@ from servis.bike_servis import Bike
 from servis.employe_servis import Employe
 from datetime import datetime
 import sqlite3
+
+from servis.history import History
+
 app = Flask(__name__)
 app.config['DEBUG'] = True
 app.config.from_object('config')
@@ -33,16 +38,17 @@ def login():
             conn = get_db()  
             cursor = conn.cursor()
             
-            cursor.execute('SELECT Password, Username FROM User WHERE Username = ? AND Password = ?', (username, password))
+            cursor.execute('SELECT Password, Username, Role FROM User WHERE Username = ? AND Password = ?', (username, password))
             result = cursor.fetchone()
             conn.close()
 
             if result:
-                stored_password, user_id = result
+                stored_password, user_id, Role = result
 
                 if stored_password == password:  
                     session['user_id'] = user_id
                     session['username'] = username
+                    session['Role'] = Role
                     flash('Úspešně přihlášen', 'success')
                     return redirect('/')
                 else:
@@ -110,15 +116,22 @@ def bikeDetail_page(bike_id):
     bike = BikeDetail.get_bike_by_id(bike_id)
 
    #new_transaction_form = forms.NewTransactionForm(request.form, transaction_types, transaction_categories)
-
+    # new_transaction_form=forms.RentalForm()
     if request.method == 'POST':
-        BikeDetail.insert_transaction(stratDate=request.form['od'],
-                                      endDate=request.form['do'],
-                                      PaymentMethod=request.form['options'],
-                                      Price=bike['Price'],
-                                      id_user=1,
-                                      id_bike=bike_id
-                                      )
+        try:
+            user_id = session['user_id']  # Bezpečný přístup ke klíči
+        except KeyError:
+            flash('Pro zapůjčení kola musíte být přihlašen', 'error')
+            return redirect(url_for('bikeDetail_page', bike_id=bike_id))
+
+        BikeDetail.insert_transaction(
+            stratDate=request.form['od'],
+            endDate=request.form['do'],
+            PaymentMethod=request.form['options'],
+            Price=bike['Price'],
+            id_user=user_id,
+            id_bike=bike_id
+        )
 
         flash('✅ Půjčka zarezervována', 'success')
         return redirect(url_for('bikeDetail_page', bike_id=bike_id))
@@ -150,23 +163,23 @@ def update_profile():
 def servis_page():
     if request.method == 'POST':
         Employe.insert_servi_reques(ProblemDescription=request.form['Popis'],
-                                    RequestDate=datetime.now(),
+                                    RequestDate=datetime.now().date(),
                                     ID_bike=request.form['id_kola_pozadavek_servis'],
                                     )
 
         flash('✅ Požadavek na servis uspěšně odeslán', 'success')
         return redirect(url_for('servis_page'))
+    table=Employe.get_all()
 
 
-
-    return render_template('servis.html')
+    return render_template('servis.html',table=table)
 @app.route("/kontrola", methods=['GET', 'POST'])
 def maintance_page():
     if request.method == 'POST':
         Employe.insert_maintance(
                                  Description=request.form['Komentař'],
                                  State=request.form['options'],
-                                 date=datetime.now(),
+                                 date=datetime.now().date(),
                                  ID_servis=request.form['id_pžadavku']
                                     )
 
@@ -176,7 +189,18 @@ def maintance_page():
 
 @app.route("/history", methods=['GET', 'POST'])
 def history_page():
+    money_list=History.get_money()
+    money = sum(row['Price'] for row in money_list)
 
-    return render_template('history.html')
+    moust_rented_bike= History.most_rented_bike()
+
+    moust_rented_bikes=History.most_rented_bikes()
+
+    return render_template('history.html',money=money,moust_rented_bike=moust_rented_bike,moust_rented_bikes=moust_rented_bikes )
+
+
+
+
+
 if __name__ == '__main__':
     app.run(debug=True)

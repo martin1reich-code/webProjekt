@@ -7,12 +7,46 @@
 {% from 'macros/form.html' import form_field, form_inline_field, form_submit with context %}
 
 {% block content %}
+<div class="about-text " style="margin-top: 30px;">
 <h2>Historie půjčených kol</h2>
 <h2>počet půjčných kola za určité období</h2>
 <h2>Příjmy z půjčování kol.</h2>
+    {{money}}
+
+<h2>Nejvíce půjčované kolo</h2>
+{{moust_rented_bike['Name']}}
+{{moust_rented_bike['RentalCount']}}
+
 <h2>Nejvíce půjčovaná kola a jejich využití</h2>
 
+<div style=" justify-self: center;">
+{% for bike in moust_rented_bikes %}
+
+
+<table  class="table-history" >
+
+    <thead>
+        <tr>
+            <th>Jméno</th>
+            <th>Počet půjčení</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+
+        <tr>
+            <td>{{bike['Name']}}</td>
+            <td>{{bike['RentalCount']}}</td>
+        </tr>
+    </tbody>
+</table>
 
 
 
+{% endfor %}
+    </div>
+    </div>
+
+</div>
 {% endblock %}

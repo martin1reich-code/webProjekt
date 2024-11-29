@@ -14,7 +14,16 @@ class Employe:
     def insert_servi_reques(ProblemDescription, RequestDate,ID_bike):
         db = get_db()
 
-        sql = 'INSERT INTO Servis_Request (ProblemDescription, RequestDate, ID_bike) VALUES ( ?, ?, ?)'
-        arguments = [ProblemDescription, RequestDate, ID_bike]
+        sql = 'INSERT INTO Servis_Request (ProblemDescription, RequestDate, ID_bike,State) VALUES ( ?, ?, ?, ?)'
+        arguments = [ProblemDescription, RequestDate, ID_bike,"čekajíci"]
         db.execute(sql, arguments)
         db.commit()
+
+    @staticmethod
+    def get_all( ):
+        db = get_db()
+
+        sql = "SELECT ID_servis, ProblemDescription, RequestDate, ID_bike, State FROM Servis_Request "
+        arguments = []
+
+        return db.execute(sql, arguments).fetchall()
