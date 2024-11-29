@@ -11,6 +11,7 @@ from servis.bike_servis import Bike
 from servis.employe_servis import Employe
 from datetime import datetime
 from servis.register import Register  
+from servis.login import Login
 import sqlite3
 
 from servis.history import History
@@ -35,35 +36,8 @@ def login():
         username = request.form.get('username')
         password = request.form.get('password')
 
-        try:
-            conn = get_db()  
-            cursor = conn.cursor()
-            
-            cursor.execute('SELECT Password, Username, Role FROM User WHERE Username = ? AND Password = ?', (username, password))
-            result = cursor.fetchone()
-            conn.close()
-
-            if result:
-                stored_password, user_id, Role = result
-
-                if stored_password == password:
-                    session['authenticated'] = 1
-                    session['user_id'] = user_id
-                    session['username'] = username
-                    session['Role'] = Role
-                    flash('Úspešně přihlášen', 'success')
-                    return redirect('/')
-                else:
-                    error = 'Nesprávný login či heslo'
-                    return render_template('index.html', login_error=error, show_login_modal=True)
-            else:
-                error = 'Nesprávný login či heslo'
-                return render_template('index.html', login_error=error, show_login_modal=True)
-
-        except sqlite3.Error as e:
-            error = f"Database error: {e}"
-            return render_template('index.html', login_error=error, show_login_modal=True)
-
+        return Login.process_login(username, password)
+    
     return render_template('index.html')
 
 @app.route("/logout")
