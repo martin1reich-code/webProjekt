@@ -2,7 +2,7 @@ from xml.etree.ElementTree import tostring
 
 from flask import Flask, render_template,url_for,request,redirect,flash,session
 from flask_bootstrap import Bootstrap
-
+import auth
 import forms
 from database import database
 from database.database import get_db
@@ -45,7 +45,8 @@ def login():
             if result:
                 stored_password, user_id, Role = result
 
-                if stored_password == password:  
+                if stored_password == password:
+                    session['authenticated'] = 1
                     session['user_id'] = user_id
                     session['username'] = username
                     session['Role'] = Role
@@ -65,6 +66,7 @@ def login():
     return render_template('index.html')
 
 @app.route("/logout")
+@auth.login_required
 def logout():
     session.clear()
     flash('Odhlášen', 'success')
@@ -140,6 +142,7 @@ def bikeDetail_page(bike_id):
 
 
 @app.route("/profile", methods=['GET', 'POST'])
+@auth.login_required
 def update_profile():
     if request.method == 'POST':
         new_jmeno = request.form.get('jmeno')
@@ -160,6 +163,8 @@ def update_profile():
     return render_template('profile.html')
 
 @app.route("/servis", methods=['GET', 'POST'])
+@auth.login_required
+@auth.roles_required('employee')
 def servis_page():
     if request.method == 'POST':
         Employe.insert_servi_reques(ProblemDescription=request.form['Popis'],
@@ -174,6 +179,8 @@ def servis_page():
 
     return render_template('servis.html',table=table)
 @app.route("/kontrola", methods=['GET', 'POST'])
+@auth.login_required
+@auth.roles_required('employee')
 def maintance_page():
     if request.method == 'POST':
         Employe.insert_maintance(
@@ -188,6 +195,8 @@ def maintance_page():
     return render_template('maintenance.html')
 
 @app.route("/history", methods=['GET', 'POST'])
+@auth.login_required
+@auth.roles_required('employee')
 def history_page():
     money_list=History.get_money()
     money = sum(row['Price'] for row in money_list)
