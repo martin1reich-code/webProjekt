@@ -1,6 +1,6 @@
 from xml.etree.ElementTree import tostring
 
-from flask import Flask, render_template,url_for,request,redirect,flash
+from flask import Flask, render_template,url_for,request,redirect,flash,session
 from flask_bootstrap import Bootstrap
 from database import database
 from database.database import get_db
@@ -8,7 +8,7 @@ from servis.bikeDetail_servis import BikeDetail
 from servis.bike_servis import Bike
 from servis.employe_servis import Employe
 from datetime import datetime
-
+import sqlite3
 app = Flask(__name__)
 app.config['DEBUG'] = True
 app.config.from_object('config')
@@ -28,7 +28,41 @@ def login():
     if request.method == 'POST':
         username = request.form.get('username')
         password = request.form.get('password')
-        return redirect('/')
+
+        try:
+            conn = get_db()  
+            cursor = conn.cursor()
+            
+            cursor.execute('SELECT Password, Username FROM User WHERE Username = ? AND Password = ?', (username, password))
+            result = cursor.fetchone()
+            conn.close()
+
+            if result:
+                stored_password, user_id = result
+
+                if stored_password == password:  
+                    session['user_id'] = user_id
+                    session['username'] = username
+                    flash('Úspešně přihlášen', 'success')
+                    return redirect('/')
+                else:
+                    error = 'Nesprávný login či heslo'
+                    return render_template('index.html', login_error=error, show_login_modal=True)
+            else:
+                error = 'Nesprávný login či heslo'
+                return render_template('index.html', login_error=error, show_login_modal=True)
+
+        except sqlite3.Error as e:
+            error = f"Database error: {e}"
+            return render_template('index.html', login_error=error, show_login_modal=True)
+
+    return render_template('index.html')
+
+@app.route("/logout")
+def logout():
+    session.clear()
+    flash('Odhlášen', 'success')
+    return redirect('/')  
 
 @app.route("/register" ,methods=['GET', 'POST'])
 def register():
@@ -39,7 +73,27 @@ def register():
         email = request.form['email']
         cislo_telefonu = request.form['cislo_telefonu']
         heslo = request.form['heslo']
+        
+        username = login
+        password = heslo
+        role = 'customer'  
+        name = jmeno
+        surname = prijmeni
+
+        conn = get_db() 
+        try:
+            conn.execute(
+                'INSERT INTO User (Username, Password, Role, Name, Surname, Email, Phone) VALUES (?, ?, ?, ?, ?, ?, ?)',
+                (username, password, role, name, surname, email, cislo_telefonu)
+            )
+            conn.commit()
+            flash('Uživatel byl úspěšně vytvořen!', 'success')
+        except sqlite3.Error as e:
+            flash(f'Chyba při registraci: {e}', 'error')
+        finally:
+            conn.close()
         return redirect('/')
+    return render_template('register.html')
 
     return render_template('register.html')
 @app.route('/bikes')

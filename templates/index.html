@@ -18,9 +18,14 @@
     />
   </head>
   <body>
-    {% block navbar %}
-
-
+    {% with messages = get_flashed_messages(with_categories=true) %} {% if
+    messages %}
+    <div class="flash-messages">
+      {% for category, message in messages %}
+      <div class="flash flash-{{ category }}">{{ message }}</div>
+      {% endfor %}
+    </div>
+    {% endif %} {% endwith %} {% block navbar %}
 
     <div class="container">
       <div class="header">
@@ -30,18 +35,24 @@
             <div class="sumary"><a href="/">Přehled</a></div>
             <div class="sumary"><a href="/bikes">Kola k zapůjčení</a></div>
             <div class="sumary" onclick="servisBar()">
-                  <a>servis</a>
+              <a>servis</a>
             </div>
             <div class="servis_slider" id="servis_slider">
-            <div class="sumary"><a href="/servis">Požadavek na Servis</a></div>
-            <div class="sumary"><a href="/kontrola">Kontrola</a></div>
-            <div class="sumary"><a href="/history">Historie</a></div>
+              <div class="sumary">
+                <a href="/servis">Požadavek na Servis</a>
               </div>
-
+              <div class="sumary"><a href="/kontrola">Kontrola</a></div>
+              <div class="sumary"><a href="/history">Historie</a></div>
+            </div>
           </div>
           <div class="login-register">
-            <a href="javascript:void(0);" onclick="openLoginModal()"> Login </a>
+            {% if session.get('user_id') %}
+            <a href="/profile">Profile</a>
+            <a href="/logout">Logout</a>
+            {% else %}
+            <a href="javascript:void(0);" onclick="openLoginModal()">Login</a>
             <a href="{{ url_for('register') }}">Registrace</a>
+            {% endif %}
           </div>
         </div>
       </div>
@@ -67,17 +78,20 @@
         </div>
 
         <div class="bikes-section">
-            <h2>Kola k zapůjčení</h2>
-            <div class="bikes-list">
-                {% for bike in bikes %}
-                <div class="bike">
-                    <div>{{ bike['Name'] }}</div>
-                    <img src="{{ url_for('static', filename=bike['Image']) }}" alt="Bike {{ bike['Name'] }}">
+          <h2>Kola k zapůjčení</h2>
+          <div class="bikes-list">
+            {% for bike in bikes %}
+            <div class="bike">
+              <div>{{ bike['Name'] }}</div>
+              <img
+                src="{{ url_for('static', filename=bike['Image']) }}"
+                alt="Bike {{ bike['Name'] }}"
+              />
 
-                    <div><a href="/bikeDetail/{{ bike['ID_bike'] }}">Více...</a></div>
-                </div>
-                {% endfor %}
+              <div><a href="/bikeDetail/{{ bike['ID_bike'] }}">Více...</a></div>
             </div>
+            {% endfor %}
+          </div>
         </div>
       </div>
       {% endblock content %} {% block footer %}
@@ -101,7 +115,11 @@
       </div>
       {% endblock footer %}
     </div>
-    <div id="loginModal" class="modal">
+    <div
+      id="loginModal"
+      class="modal"
+      style="display: {{ 'block' if show_login_modal else 'none' }};"
+    >
       <div class="modal-content">
         <span class="close" onclick="closeLoginModal()">&times;</span>
         <h2>Login</h2>
@@ -114,6 +132,9 @@
 
           <button type="submit">Login</button>
         </form>
+        {% if login_error %}
+        <p class="error-message">{{ login_error }}</p>
+        {% endif %}
       </div>
     </div>
     <script>
@@ -130,10 +151,10 @@
         if (event.target === modal) {
           closeLoginModal();
         }
-      }
+      };
       function servisBar() {
-        document.getElementById('servis_slider').classList.toggle('visible')
-      } ;
+        document.getElementById("servis_slider").classList.toggle("visible");
+      }
     </script>
   </body>
 </html>
