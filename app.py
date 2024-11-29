@@ -10,6 +10,7 @@ from servis.bikeDetail_servis import BikeDetail
 from servis.bike_servis import Bike
 from servis.employe_servis import Employe
 from datetime import datetime
+from servis.register import Register  
 import sqlite3
 
 from servis.history import History
@@ -72,7 +73,9 @@ def logout():
     flash('Odhlášen', 'success')
     return redirect('/')  
 
-@app.route("/register" ,methods=['GET', 'POST'])
+
+
+@app.route("/register", methods=['GET', 'POST'])
 def register():
     if request.method == 'POST':
         jmeno = request.form['jmeno']
@@ -81,29 +84,17 @@ def register():
         email = request.form['email']
         cislo_telefonu = request.form['cislo_telefonu']
         heslo = request.form['heslo']
-        
-        username = login
-        password = heslo
-        role = 'customer'  
-        name = jmeno
-        surname = prijmeni
 
-        conn = get_db() 
-        try:
-            conn.execute(
-                'INSERT INTO User (Username, Password, Role, Name, Surname, Email, Phone) VALUES (?, ?, ?, ?, ?, ?, ?)',
-                (username, password, role, name, surname, email, cislo_telefonu)
-            )
-            conn.commit()
-            flash('Uživatel byl úspěšně vytvořen!', 'success')
-        except sqlite3.Error as e:
-            flash(f'Chyba při registraci: {e}', 'error')
-        finally:
-            conn.close()
-        return redirect('/')
-    return render_template('register.html')
+        success, message = Register.register_user(jmeno, prijmeni, login, email, cislo_telefonu, heslo)
+
+        if success:
+            flash(message, 'success')
+            return redirect('/')
+        else:
+            flash(message, 'error')
 
     return render_template('register.html')
+
 @app.route('/bikes')
 def bikes():
     bikes=Bike.get_all()
