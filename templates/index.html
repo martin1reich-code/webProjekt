@@ -18,14 +18,17 @@
     />
   </head>
   <body>
-    {% with messages = get_flashed_messages(with_categories=true) %} {% if
-    messages %}
-    <div class="flash-messages">
-      {% for category, message in messages %}
-      <div class="flash flash-{{ category }} ">{{ message }}</div>
-      {% endfor %}
+    <div id="flash-messages" class="flash-messages">
+      {% with messages = get_flashed_messages(with_categories=true) %} {% if
+      messages %}
+      <ul>
+        {% for category, message in messages %}
+        <li class="{{ category }}">{{ message }}</li>
+        {% endfor %}
+      </ul>
+      {% endif %} {% endwith %}
     </div>
-    {% endif %} {% endwith %} {% block navbar %}
+    {% block navbar %}
 
     <div class="container">
       <div class="header">
@@ -35,15 +38,14 @@
             <div class="sumary"><a href="/">Přehled</a></div>
             <div class="sumary"><a href="/bikes">Kola k zapůjčení</a></div>
             {% if session['Role'] == 'employee' %}
-              <div class="sumary" onclick="servisBar()">
-                <a>servis</a>
-              </div>
+            <div class="sumary" onclick="servisBar()">
+              <a>servis</a>
+            </div>
             {% endif %}
             <div class="servis_slider" id="servis_slider">
-
-                <div class="sumary">
-                  <a href="/servis">Požadavek na Servis</a>
-                </div>
+              <div class="sumary">
+                <a href="/servis">Požadavek na Servis</a>
+              </div>
 
               <div class="sumary"><a href="/kontrola">Kontrola</a></div>
               <div class="sumary"><a href="/history">Historie</a></div>
@@ -62,9 +64,6 @@
       </div>
       <div>
         {% endblock navbar %} {% block content %}
-
-
-
 
         <div class="about-section">
           <div class="about-text">
@@ -163,6 +162,14 @@
       function servisBar() {
         document.getElementById("servis_slider").classList.toggle("visible");
       }
+      document.addEventListener("DOMContentLoaded", () => {
+        const flashMessages = document.getElementById("flash-messages");
+        if (flashMessages) {
+          setTimeout(() => {
+            flashMessages.style.display = "none";
+          }, 8000);
+        }
+      });
     </script>
   </body>
 </html>

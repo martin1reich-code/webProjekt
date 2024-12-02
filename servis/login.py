@@ -5,6 +5,11 @@ import hashlib
 from config import PASSWORD_SALT
 
 class Login:
+    
+    @staticmethod
+    def hash_password(password):
+        return hashlib.sha256(f'{password}{PASSWORD_SALT}'.encode()).hexdigest()
+    
     @staticmethod
     def process_login(username, password):
         """
@@ -13,11 +18,10 @@ class Login:
         try:
             conn = get_db()  
             cursor = conn.cursor()
-            hashed_password = hashlib.sha256(f'{password}{PASSWORD_SALT}'.encode()).hexdigest()
-
+            hashed_password = Login.hash_password(password)
             cursor.execute(
-                'SELECT Password, Username, Role FROM User WHERE Username = ? AND Password = ?',
-                (username, password)
+                'SELECT Password, Username, Role FROM User WHERE Username = ?',
+                (username,)
             )
             result = cursor.fetchone()
             conn.close()
@@ -25,7 +29,7 @@ class Login:
             if result:
                 stored_password, user_id, role = result
 
-                if hashed_password == stored_password:
+                if stored_password == hashed_password:
                     session['authenticated'] = 1
                     session['user_id'] = user_id
                     session['username'] = username

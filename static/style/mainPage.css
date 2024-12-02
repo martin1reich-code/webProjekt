@@ -130,25 +130,39 @@ body {
 
 }
 
-.flash-messages div {
-    padding: 1em 2em;
-    font-weight: bold;
+.flash-messages {
+    font-size: 30px;
+    position: fixed;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 5px;
+    z-index: 1000;
 }
 
-.flash-messages .error {
-    background: #ffcccc;
+.flash-messages ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.flash-messages li {
+    margin: 5px 0;
+    padding: 5px;
 }
 
 .flash-messages .success {
-    background: #ccffcc;
+    background-color: #28a745;
 }
 
-.flash-messages .warning {
-    background: #ffffcc;
+.flash-messages .error {
+    background-color: #dc3545;
 }
 
 .flash-messages .info {
-    background: #ccccff;
+    background-color: #17a2b8;
 }
 
 
@@ -167,7 +181,7 @@ body {
     width: 50%; /* Nastaví šířku tabulky */
     justify-content:  center;
     margin: auto;
-    border-collapse: collapse;"
+    border-collapse: collapse;
 }
 
 .table-history th, .table-history td {
