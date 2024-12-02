@@ -1,7 +1,8 @@
 from flask import session, flash, render_template, redirect
 from database.database import get_db
 import sqlite3
-
+import hashlib
+from config import PASSWORD_SALT
 
 class Login:
     @staticmethod
@@ -12,6 +13,7 @@ class Login:
         try:
             conn = get_db()  
             cursor = conn.cursor()
+            hashed_password = hashlib.sha256(f'{password}{PASSWORD_SALT}'.encode()).hexdigest()
 
             cursor.execute(
                 'SELECT Password, Username, Role FROM User WHERE Username = ? AND Password = ?',
@@ -23,7 +25,7 @@ class Login:
             if result:
                 stored_password, user_id, role = result
 
-                if stored_password == password:
+                if hashed_password == stored_password:
                     session['authenticated'] = 1
                     session['user_id'] = user_id
                     session['username'] = username
