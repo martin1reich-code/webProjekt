@@ -146,32 +146,7 @@
         {% endif %}
       </div>
     </div>
-    <script>
-      function openLoginModal() {
-        document.getElementById("loginModal").style.display = "block";
-      }
-
-      function closeLoginModal() {
-        document.getElementById("loginModal").style.display = "none";
-      }
-
-      window.onclick = function (event) {
-        var modal = document.getElementById("loginModal");
-        if (event.target === modal) {
-          closeLoginModal();
-        }
-      };
-      function servisBar() {
-        document.getElementById("servis_slider").classList.toggle("visible");
-      }
-      document.addEventListener("DOMContentLoaded", () => {
-        const flashMessages = document.getElementById("flash-messages");
-        if (flashMessages) {
-          setTimeout(() => {
-            flashMessages.style.display = "none";
-          }, 8000);
-        }
-      });
-    </script>
+    <script src="{{ url_for('static', filename='javascript/modal.js') }}"></script>
+    <script src="{{ url_for('static', filename='javascript/flash_message.js') }}"></script>
   </body>
 </html>
