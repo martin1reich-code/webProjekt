@@ -31,39 +31,29 @@
     {% block navbar %}
 
     <div class="container">
-      <div class="header">
-        <div class="title">Půjčovan kol</div>
-        <div class="nav">
-          <div class="nav1">
-            <div class="sumary"><a href="/">Přehled</a></div>
-            <div class="sumary"><a href="/bikes">Kola k zapůjčení</a></div>
-            {% if session['Role'] == 'employee' %}
-            <div class="sumary" onclick="servisBar()">
-              <a>Servis</a>
-            </div>
-            {% endif %}
-            <div class="servis_slider" id="servis_slider">
-              <div class="sumary">
-                <a href="/servis">Požadavek na Servis</a>
-              </div>
+      <header>
+        <div class="nav-toggle" id="nav-toggle">
+          <span>&#9776;</span> <!-- Hamburger menu -->
+        </div>
 
-              <div class="sumary"><a href="/kontrola">Kontrola</a></div>
-              <div class="sumary"><a href="/history">Historie</a></div>
-              <div class="sumary"><a href="/addBike">Přidat nové kolo</a></div>
-            </div>
-          </div>
+        <div class="nav" id="nav-menu">
+          <div class="nav-item"><a href="/">Přehled</a></div>
+          <div class="nav-item"><a href="/bikes">Kola k zapůjčení</a></div>
+          <!-- Podmínka pro zobrazení pouze pro admina -->
+          {% if session['Role'] == 'employee' %}
+            <div class="nav-item"><a href="/servis">Servis</a></div>
+          {% endif %}
           <div class="login-register">
             {% if session.get('user_id') %}
-            <a href="/profile">Profile</a>
-            <a href="/logout">Logout</a>
+              <a href="/profile">Profile</a>
+              <a href="/logout">Logout</a>
             {% else %}
-            <a href="javascript:void(0);" onclick="openLoginModal()">Login</a>
-            <a href="{{ url_for('register') }}">Registrace</a>
+              <a href="javascript:void(0);" onclick="openLoginModal()">Login</a>
+              <a href="{{ url_for('register') }}">Registrace</a>
             {% endif %}
           </div>
         </div>
-      </div>
-      <div>
+      </header>
         {% endblock navbar %} {% block content %}
 
         <div class="about-section">
@@ -148,5 +138,6 @@
     </div>
     <script src="{{ url_for('static', filename='javascript/modal.js') }}"></script>
     <script src="{{ url_for('static', filename='javascript/flash_message.js') }}"></script>
+    <script src="{{ url_for('static', filename='javascript/mobile.js') }}"></script>
   </body>
 </html>
