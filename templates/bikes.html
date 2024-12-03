@@ -7,7 +7,7 @@
                 {% for bike in bikes %}
                 <div class="bike">
                     <div>{{ bike['Name'] }}</div>
-                    <img src="{{ url_for('static', filename=bike['Image']) }}" alt="Bike {{ bike['Name'] }}">
+                    <img src="{{ url_for('static', filename=bike['Image']) }}" alt="Bike {{ bike['Name'] }}" >
 
                     <div><a href="/bikeDetail/{{ bike['ID_bike'] }}">Více...</a></div>
                 </div>

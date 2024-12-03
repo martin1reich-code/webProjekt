@@ -51,3 +51,17 @@ class History:
             
             """
         return db.execute(sql).fetchall()
+
+
+    @staticmethod
+    def rented_bikes():
+        db = get_db()
+
+        sql = """
+                SELECT 
+                    ID_rental, StartDate,EndDate,PaymentMethod,Price,ID_user,ID_bike
+                FROM Rental
+                
+    
+                """
+        return db.execute(sql).fetchall()

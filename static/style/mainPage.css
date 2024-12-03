@@ -90,6 +90,7 @@ body {
     gap: 10px;
     margin-top: 10px;
 
+
 }
 .bike {
     align-items: center;
@@ -109,6 +110,8 @@ body {
 }
 .bike img{
     margin: 20px;
+    width: 370px; /* Nastaví šířku obrázku */
+
 }
 .footer {
     display: flex;
@@ -191,8 +194,14 @@ body {
     text-align: center;
 }
 
-.table-history th {
-    background-color: black; /* Světle šedé pozadí pro hlavičku */
-    font-weight: bold; /* Zvýraznění písma ve hlavičce */
+.table-history  {
+    background-color: #5a5a5a; /* Světle šedé pozadí pro hlavičku */
+    color: white; /* Zvýraznění písma ve hlavičce */
+
+}
+.formadd{
+    max-width: 50%;
+    padding-top: 1em;
+    text-align: left;
 
 }

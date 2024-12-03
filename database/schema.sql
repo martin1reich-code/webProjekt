@@ -18,7 +18,7 @@ CREATE TABLE User (
 );
 
 CREATE TABLE Bike (
-    ID_bike INTEGER PRIMARY KEY,
+    ID_bike INTEGER PRIMARY KEY AUTOINCREMENT,
     Name TEXT NOT NULL,
     Year INTEGER NOT NULL,
     Description TEXT,
@@ -73,8 +73,8 @@ CREATE TABLE History (
     FOREIGN KEY (ID_rental) REFERENCES Rental(ID_rental)
 );
 INSERT INTO User (ID_user, Username, Password, Role, Name, Surname, Email, Phone) VALUES
-(1, 'john_doe', 'password123', 'customer', 'John', 'Doe', 'john.doe@example.com', '123456789'),
-(2, 'jane_smith', 'securepassword', 'employee', 'Jane', 'Smith', 'jane.smith@example.com', '987654321');
+(1, 'john_doe', 'heslo', 'customer', 'John', 'Doe', 'john.doe@example.com', '123456789'),
+(2, 'jane_smith', 'heslo', 'employee', 'Jane', 'Smith', 'jane.smith@example.com', '987654321');
 
 INSERT INTO Bike (ID_bike, Name, Year, Description, Status, Image,Price) VALUES
 (1, 'Mountain Explorer', 2020, 'Robustní horské kolo vhodné pro terénní jízdu.', 'Available', 'images/1.webp',1000),
@@ -87,3 +87,31 @@ INSERT INTO Bike (ID_bike, Name, Year, Description, Status, Image,Price) VALUES
 (8, 'Kids Fun Bike', 2021, 'Bezpečné a snadno ovladatelné dětské kolo.', 'Available', 'images/8.webp',500);
 
 --flask init-db
+INSERT INTO Rental (StartDate, EndDate, PaymentMethod, Price, ID_user, ID_bike)
+VALUES
+    ('2024-01-01', '2024-01-03', 'Credit Card', 700.00, 1, 2),
+    ('2024-01-05', '2024-01-07', 'Cash', 400.00, 1, 3),
+    ('2024-01-10', '2024-01-12', 'PayPal', 700.00, 1, 4),
+    ('2024-02-01', '2024-02-05', 'Credit Card', 1000.00, 2, 5),
+    ('2024-02-10', '2024-02-15', 'Cash', 1500.00, 1, 8),
+    ('2024-03-01', '2024-03-03', 'Credit Card', 500.00, 1, 2),
+    ('2024-03-05', '2024-03-08', 'PayPal', 600.00, 1, 3),
+    ('2024-03-10', '2024-03-12', 'Cash', 450.00, 1, 4),
+    ('2024-04-01', '2024-04-04', 'Credit Card', 1200.00, 1, 5),
+    ('2024-04-10', '2024-04-13', 'PayPal', 900.00, 1, 1);
+
+INSERT INTO Servis_Request (ProblemDescription, RequestDate, ID_bike, State)
+VALUES
+    ('Brakes not working', '2024-01-01', 1, 'čekajíci'),
+    ('Flat tire', '2024-01-03', 2, 'čekajíci'),
+    ('Chain broken', '2024-01-05', 3, 'čekajíci'),
+    ('Gears not shifting', '2024-01-07', 4, 'čekajíci'),
+    ('Handlebar loose', '2024-01-10', 5, 'čekajíci');
+
+INSERT INTO Maintenance (Description, State, Date, ID_servis)
+VALUES
+    ('Replaced brake pads', 'Completed', '2024-01-02', 1),
+    ('Repaired tire puncture', 'Completed', '2024-01-04', 2),
+    ('Replaced chain', 'In Progress', '2024-01-06', 3),
+    ('Adjusted gear mechanism', 'Completed', '2024-01-08', 4),
+    ('Tightened handlebar bolts', 'Pending', '2024-01-11', 5);

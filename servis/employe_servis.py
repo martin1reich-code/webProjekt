@@ -27,3 +27,11 @@ class Employe:
         arguments = []
 
         return db.execute(sql, arguments).fetchall()
+    @staticmethod
+    def insert_New_bike(Name,Year,Description,Status,Image,Price):
+        db = get_db()
+
+        sql = 'INSERT INTO Bike (Name,Year,Description,Status,Image,Price) VALUES ( ?, ?, ?, ?, ?, ?)'
+        arguments = [Name,Year,Description,Status,Image,Price]
+        db.execute(sql, arguments)
+        db.commit()

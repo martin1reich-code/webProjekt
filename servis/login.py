@@ -20,20 +20,21 @@ class Login:
             cursor = conn.cursor()
             hashed_password = Login.hash_password(password)
             cursor.execute(
-                'SELECT Password, Username, Role FROM User WHERE Username = ?',
+                'SELECT Password, Username, Role, ID_user FROM User WHERE Username = ?',
                 (username,)
             )
             result = cursor.fetchone()
             conn.close()
 
             if result:
-                stored_password, user_id, role = result
+                stored_password, user_id, role,ID_user = result
 
                 if stored_password == hashed_password:
                     session['authenticated'] = 1
                     session['user_id'] = user_id
                     session['username'] = username
                     session['Role'] = role
+                    session['ID']= ID_user
                     flash('Úspešně přihlášen', 'success')
                     return redirect('/')
                 else:

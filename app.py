@@ -86,7 +86,7 @@ def bikeDetail_page(bike_id):
     # new_transaction_form=forms.RentalForm()
     if request.method == 'POST':
         try:
-            user_id = session['user_id']  # Bezpečný přístup ke klíči
+            user_id = session['ID']  # Bezpečný přístup ke klíči
         except KeyError:
             flash('Pro zapůjčení kola musíte být přihlašen', 'error')
             return redirect(url_for('bikeDetail_page', bike_id=bike_id))
@@ -139,7 +139,9 @@ def servis_page():
 
         flash('✅ Požadavek na servis uspěšně odeslán', 'success')
         return redirect(url_for('servis_page'))
+
     table=Employe.get_all()
+
 
 
     return render_template('servis.html',table=table)
@@ -169,9 +171,31 @@ def history_page():
     moust_rented_bike= History.most_rented_bike()
 
     moust_rented_bikes=History.most_rented_bikes()
+    rented_bikes=History.rented_bikes()
 
-    return render_template('history.html',money=money,moust_rented_bike=moust_rented_bike,moust_rented_bikes=moust_rented_bikes )
+    return render_template('history.html',money=money,moust_rented_bike=moust_rented_bike,moust_rented_bikes=moust_rented_bikes,rented_bikes=rented_bikes )
 
+@app.route("/addBike", methods=['GET', 'POST'])
+@auth.login_required
+@auth.roles_required('employee')
+def add_bike_page():
+    if request.method == 'POST':
+        try:
+            Image = request.form['image']
+        except KeyError:
+            Image='images/otaznik.png'
+
+
+            Employe.insert_New_bike(Name=request.form['name'],
+                                    Year=request.form['year'],
+                                    Description=request.form['description'],
+                                    Status=request.form['status'],
+                                    Image=Image,
+                                    Price=request.form['price'])
+
+        flash('✅ Kolo přidáno', 'success')
+        return redirect(url_for('add_bike_page'))
+    return render_template('addBike.html')
 
 
 

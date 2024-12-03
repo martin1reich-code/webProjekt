@@ -20,9 +20,9 @@ def roles_required(*roles):
     def roles_decorator(func):
         @wraps(func)
         def decorated_function(*args, **kwargs):
-            if session['role'] not in roles:
+            if session['Role'] not in roles:
                 flash('🚫 Nemáte oprávnění pro tuto akci', 'error')
-                return redirect(url_for('view_sign_in'))
+                return redirect(url_for('home'))
             return func(*args, **kwargs)
         return decorated_function
     return roles_decorator

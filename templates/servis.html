@@ -36,7 +36,7 @@
 </div>
     <br>
     <div class="about-text ">
-{%for one in table%}
+
         <table class="table-history">
     <!-- Hlavička tabulky -->
     <thead>
@@ -49,6 +49,7 @@
         </tr>
     </thead>
     <!-- Tělo tabulky -->
+            {%for one in table%}
     <tbody>
 
         <tr>
@@ -59,8 +60,9 @@
             <td>{{ one['State'] }}</td>
         </tr>
     </tbody>
+            {%endfor%}
 </table>
-        {%endfor%}
+
 
 
 
