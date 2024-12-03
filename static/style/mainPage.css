@@ -295,4 +295,26 @@ body {
       .login-register a:hover {
         background-color: #555; /* Změna barvy při hover */
       }
-}
+      .about-section {
+        flex-direction: column; /* Na mobilech budou položky pod sebou */
+        align-items: center; /* Vycentruje všechny položky */
+      }
+    
+      .about-text {
+        width: 90%; /* Zajistí, že text nebude příliš široký na mobilních zařízeních */
+        text-align: center; /* Vycentrování textu */
+        margin-bottom: 20px; /* Mezera mezi textem a obrázkem */
+      }
+    
+      .about-image {
+        width: 90%; /* Obrázek bude mít maximálně 90% šířky */
+        max-width: 100%; /* Aby se obrázek nezdeformoval */
+      }
+    
+      .about-image img {
+        width: 100%; /* Obrázek se přizpůsobí šířce kontejneru */
+        height: auto; /* Udržuje poměr stran obrázku */
+        display: block; /* Důležité pro centrování obrázku */
+        margin: 0 auto; /* Horizontální středění obrázku */
+      }
+    }
