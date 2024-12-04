@@ -16,6 +16,12 @@
       type="text/css"
       href="{{url_for('static', filename='style/login.css')}}"
     />
+    <link 
+      rel="stylesheet" 
+      type="text/css" 
+      href="{{ url_for('static', filename='style/mobile.css') }}" 
+      media="screen and (max-width: 768px)"
+    />
   </head>
   <body>
     <div id="flash-messages" class="flash-messages">
