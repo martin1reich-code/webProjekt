@@ -189,15 +189,16 @@ body {
   display: flex; /* Změna na flexbox pro viditelnost */
 }
 .table-history {
-    border-collapse: collapse; /* Spojí okraje buněk */
+    padding: 1em;
     width: 50%; /* Nastaví šířku tabulky */
     justify-content:  center;
     margin: auto;
-    border-collapse: collapse;
+    border-radius: 20px; /* Zakulacení rohů tabulky */
+    overflow: hidden; /* Skryje přesahující obsah */
 }
 
 .table-history th, .table-history td {
-    border: 1px solid black; /* Černá mřížka kolem buněk */
+
     padding: 8px; /* Vnitřní okraje pro lepší čitelnost */
 
     text-align: center;
@@ -214,3 +215,4 @@ body {
     text-align: left;
 
 }
+
