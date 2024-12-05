@@ -39,11 +39,11 @@ class Login:
                     return redirect('/')
                 else:
                     error = 'Nesprávný login či heslo'
-                    return render_template('index.html', login_error=error, show_login_modal=True)
+                    return render_template('main/index.html', login_error=error, show_login_modal=True)
             else:
                 error = 'Nesprávný login či heslo'
-                return render_template('index.html', login_error=error, show_login_modal=True)
+                return render_template('main/index.html', login_error=error, show_login_modal=True)
 
         except sqlite3.Error as e:
             error = f"Chyba databáze: {e}"
-            return render_template('index.html', login_error=error, show_login_modal=True)
+            return render_template('main/index.html', login_error=error, show_login_modal=True)

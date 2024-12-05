@@ -43,19 +43,33 @@
         </div>
 
         <div class="nav" id="nav-menu">
-          <div class="nav-item"><a href="/">Přehled</a></div>
+          <div class="nav-item"><a href="/">Přehled</a></div><!-- znějakýho duvodu tu byl odkaz na /static nevim proč si ho sem dával -->
           <div class="nav-item"><a href="/bikes">Kola k zapůjčení</a></div>
           <!-- Podmínka pro zobrazení pouze pro admina -->
           {% if session['Role'] == 'employee' %}
-            <div class="nav-item"><a href="/servis">Servis</a></div>
+            <div class="nav-item" onclick="servisBar()"><a>Servis</a></div>
           {% endif %}
+            <div class="servis_slider" id="servis_slider" style="display: none;">
+            <div class="sumary">
+              <a href="/servis">Požadavek na Servis</a>
+            </div>
+            <div class="sumary">
+              <a href="/kontrola">Kontrola</a>
+            </div>
+            <div class="sumary">
+              <a href="/history">Historie</a>
+            </div>
+            <div class="sumary">
+              <a href="/addBike">Přidat nové kolo</a>
+            </div>
+          </div>
           <div class="login-register">
             {% if session.get('user_id') %}
               <a href="/profile">Profile</a>
               <a href="/logout">Logout</a>
             {% else %}
               <a href="javascript:void(0);" onclick="openLoginModal()">Login</a>
-              <a href="{{ url_for('register') }}">Registrace</a>
+              <a href="{{ url_for('registration.register') }}">Registrace</a>
             {% endif %}
           </div>
         </div>
@@ -128,7 +142,7 @@
       <div class="modal-content">
         <span class="close" onclick="closeLoginModal()">&times;</span>
         <h2>Login</h2>
-        <form action="{{ url_for('login') }}" method="post">
+        <form action="{{ url_for('log_in.page') }}" method="post">
           <label for="username">Username:</label>
           <input type="text" id="username" name="username" required />
 
@@ -137,7 +151,7 @@
 
           <button type="submit">Login</button>
           <br>
-          <a href="{{url_for('home')}}">Go back</a>
+          <a href="{{url_for('home.page')}}">Go back</a>
         </form>
         {% if login_error %}
         <p class="error-message">{{ login_error }}</p>
@@ -147,5 +161,19 @@
     <script src="{{ url_for('static', filename='javascript/modal.js') }}"></script>
     <script src="{{ url_for('static', filename='javascript/flash_message.js') }}"></script>
     <script src="{{ url_for('static', filename='javascript/mobile.js') }}"></script>
+
+  <script>
+    function servisBar() {
+  const slider = document.getElementById("servis_slider");
+
+  // Přepnutí viditelnosti slideru
+  if (slider.style.display === "none") {
+    slider.style.display = "block"; // Zobrazit
+  } else {
+    slider.style.display = "none"; // Skrýt
+  }
+}
+
+    </script>
   </body>
 </html>

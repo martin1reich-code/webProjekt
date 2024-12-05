@@ -10,7 +10,7 @@
     <title>Registrace</title>
   </head>
   <body>
-    {% extends 'index.html' %}
+    {% extends 'main/index.html' %}
     {% block content %}
     <div class="container">
       <h1>Vytvořit uzivatele</h1>
@@ -55,7 +55,7 @@
           <br /><br />
           <button type="submit">Potvrdit</button>
           <br />
-          <a href="{{url_for('home')}}" class="button">Go back</a>
+          <a href="{{url_for('home.page')}}" class="button">Go back</a>
         </form>
       </div>
     </div>
