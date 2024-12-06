@@ -56,3 +56,24 @@ class Employe:
             return [dict(row) for row in rows]
 
 
+    @staticmethod
+    def test_rentals(start_date, end_date):
+        db = get_db()
+
+        # SQL dotaz pro hledání půjček v daném časovém rozmezí
+        sql = """
+        SELECT * 
+        FROM Rental
+        WHERE (
+            (StartDate BETWEEN ? AND ?) OR
+            (EndDate BETWEEN ? AND ?) OR
+            (StartDate <= ? AND EndDate >= ?)
+        )
+        """
+
+        # Spuštění SQL dotazu s parametry: start_date, end_date
+        rows = db.execute(sql, (start_date, end_date, start_date, end_date, start_date, end_date)).fetchall()
+
+        # Převedení každého řádku na slovník a vrácení výsledků
+        return [dict(row) for row in rows]
+
