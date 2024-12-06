@@ -1,8 +1,8 @@
-
+from dominate.tags import form
 from flask import Flask, render_template,url_for,request,redirect,flash,session,Blueprint
 
 import auth
-
+from servis.employe_servis import Employe
 
 from servis.history import History
 
@@ -20,5 +20,12 @@ def history_page():
     moust_rented_bikes=History.most_rented_bikes()
     rented_bikes=History.rented_bikes()
 
+    mounth=None
+    if request.method == 'POST':
+        mounth=Employe.get_rentals(request.form['options'])
+
+        return render_template('servis_menu/history.html',money=money,moust_rented_bike=moust_rented_bike,
+                           moust_rented_bikes=moust_rented_bikes,rented_bikes=rented_bikes,mounth=mounth)
+
     return render_template('servis_menu/history.html',money=money,moust_rented_bike=moust_rented_bike,
-                           moust_rented_bikes=moust_rented_bikes,rented_bikes=rented_bikes )
+                           moust_rented_bikes=moust_rented_bikes,rented_bikes=rented_bikes,mounth=mounth )

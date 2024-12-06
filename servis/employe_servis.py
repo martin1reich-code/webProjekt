@@ -1,4 +1,6 @@
 from database.database import get_db
+from servis.history import History
+
 
 class Employe:
     @staticmethod
@@ -27,6 +29,7 @@ class Employe:
         arguments = []
 
         return db.execute(sql, arguments).fetchall()
+
     @staticmethod
     def insert_New_bike(Name,Year,Description,Status,Image,Price):
         db = get_db()
@@ -35,3 +38,21 @@ class Employe:
         arguments = [Name,Year,Description,Status,Image,Price]
         db.execute(sql, arguments)
         db.commit()
+
+    @staticmethod
+    def get_rentals(month):
+        db = get_db()
+        if month == "0":
+            return None
+        else:
+
+            sql = """
+            SELECT * 
+            FROM Rental
+            WHERE strftime('%m', StartDate) = ?
+            """
+            rows = db.execute(sql, (f"{int(month):02}",)).fetchall()
+        # Převedení každého řádku na slovník
+            return [dict(row) for row in rows]
+
+
