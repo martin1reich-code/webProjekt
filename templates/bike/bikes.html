@@ -9,7 +9,13 @@
                     <div>{{ bike['Name'] }}</div>
                     <img src="{{ url_for('static', filename=bike['Image']) }}" alt="Bike {{ bike['Name'] }}" >
 
-                    <div><a href="/bikeDetail/{{ bike['ID_bike'] }}">Více...</a></div>
+
+                    <div style="justify-self: center">
+
+                        <a href="/bikeDetail/{{ bike['ID_bike'] }}" >Více...</a>
+
+
+                        </div>
                 </div>
                 {% endfor %}
             </div>

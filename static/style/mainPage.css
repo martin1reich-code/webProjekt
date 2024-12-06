@@ -108,8 +108,8 @@ body {
 
     margin-top: 20px;
     padding: 10px;
-    background-color: rgba(255, 255, 255, 0.5);
-    border-radius: 10px;
+
+
     cursor: pointer;
     color: white;
     text-decoration: none;
@@ -214,5 +214,47 @@ body {
     padding-top: 1em;
     text-align: left;
 
+}
+.nadpis{
+    margin-left: 100px;
+    margin-top: 100px;
+    margin-bottom: 50px
+}
+.historyBuble{
+    margin-top: 30px;padding-top: 50px;
+}
+.tab{
+    margin-top: 50px;
+    margin-bottom: 50px
+}
+.tabF{
+    margin:50px
+}
+button {
+    background-color: #707c70;
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    width: 100px;
+}
+
+/* Styl tlačítka při najetí myší */
+button:hover {
+    background-color: #0056b3;
+}
+.bikes-list a
+{
+    background-color: #707c70;
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    width:60px;
+}
+.bikes-list a:hover {
+    background-color: #0056b3;
 }
 

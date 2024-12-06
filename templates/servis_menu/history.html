@@ -7,8 +7,9 @@
 {% from 'macros/form.html' import form_field, form_inline_field, form_submit with context %}
 
 {% block content %}
-<div class="about-text " style="margin-top: 30px;">
-<h2>Historie půjčených kol</h2>
+<h2 class="nadpis"> Historie půjčených kol</h2>
+<div class="about-text historyBuble" >
+
     {% if mounth == None%}
         <div class="all">
     <table  class="table-history" >
@@ -76,7 +77,7 @@
     {% endif %}
 
 
-    <div style="display: flex;  justify-content: space-around">
+    <div   style="display: flex;  justify-content: space-around ;padding-top: 20px;">
         <form action="/history" method="post" style="display: flex">
              <div class=" formT" >
             <label  for="options" style="text-align: end">Za měsíc:</label>
@@ -100,9 +101,11 @@
 
         </form>
     </div>
-
+</div>
+<h2 class="nadpis"> Statistiky</h2>
+<div class="about-text historyBuble" style="margin-top: 30px;">
 <h2>Příjmy z půjčování kol.</h2>
-    {{money}}
+    {{money}} Kč
 
 <h2>Nejvíce půjčované kolo</h2>
 {{moust_rented_bike['Name']}}

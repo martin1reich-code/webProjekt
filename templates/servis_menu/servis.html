@@ -7,16 +7,13 @@
 {% from 'macros/form.html' import form_field, form_inline_field, form_submit with context %}
 
 {% block content %}
-<div class="pad">
+<div >
+<div>
+    <h2 class="nadpis ">Požadavek servisu</h2>
 
 
-
-<div class="pad">
-    <h2>Požadavek servisu</h2>
-
-
-<div class="about-text ">
-<form class="fform" action="/servis" method="POST">
+<div class="about-text  ">
+<form class="fform tabF" action="/servis" method="POST">
         <div class="formT">
             <label for="id_kola_pozadavek_servis">id_kola:</label>
             <input type="text" id="id_kola_pozadavek_servis" name="id_kola_pozadavek_servis" required />
@@ -34,10 +31,11 @@
     <button  type="submit">Odeslat</button>
     </form>
 </div>
-    <br>
-    <div class="about-text ">
 
-        <table class="table-history">
+    <h2 class="nadpis">Historie požadavků</h2>
+    <div class="about-text  ">
+
+        <table class="table-history tab">
     <!-- Hlavička tabulky -->
     <thead>
         <tr>

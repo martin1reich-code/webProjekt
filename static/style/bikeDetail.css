@@ -40,21 +40,7 @@ label {
 
 
 
-/* Styl pro tlačítko */
-button {
-    background-color: #007BFF; /* Modré pozadí */
-    color: white;             /* Bílý text */
-    border: none;             /* Žádné orámování */
-    padding: 10px;            /* Vnitřní prostor */
-    border-radius: 4px;       /* Zaoblené rohy */
-    cursor: pointer;          /* Ukazatel myši změní na ručku */
-    width: 100px;              /* Tlačítko zabere plnou šířku formuláře */
-}
 
-/* Styl tlačítka při najetí myší */
-button:hover {
-    background-color: #0056b3; /* Tmavší modrá při najetí */
-}
 .pad{
     padding-bottom: 20px;
 
