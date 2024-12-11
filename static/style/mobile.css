@@ -1,20 +1,20 @@
 @media (max-width: 768px) {
     /* Umístění hamburger menu na střed */
     .nav-toggle {
-        display: block; /* Zobrazení hamburger menu */
+        display: flex; /* Zobrazení hamburger menu */
+        justify-content: center;
+        align-items: center;
         position: absolute;
         left: 50%; /* Horizontální střed */
         transform: translateX(-50%); /* Umožní dokonalé centrování */
         font-size: 30px;
         width: 100%; /* Celá šířka řádku */
         height: 50px; /* Nastavení výšky pro lepší klikatelnost */
-        text-align: center; /* Vertikální zarovnání */
-        line-height: 50px; /* Vertikální zarovnání textu */
-        color: white;
         cursor: pointer;
         z-index: 1100; /* Zajistí, že bude hamburger ikona nad menu */
         margin-bottom: 10px;
       }
+      
   
     /* Skrytí menu na mobilních zařízeních */
     .nav {
@@ -22,7 +22,7 @@
       flex-direction: column; /* Položky budou pod sebou */
       background-color: #333;
       position: absolute;
-      top: 60px;
+      top: 50px;
       left: 0;
       width: 100%;
       padding: 20px;
@@ -36,7 +36,7 @@
         flex-direction: column;
         background-color: #333;
         position: relative; /* Umožní umístit obsah pod menu */
-        top: 40px;
+        top: 76px;
         padding: 10px 0;
         margin-bottom: 20px; /* Mezera pod otevřeným menu */
         z-index: 1000;

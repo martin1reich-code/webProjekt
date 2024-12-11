@@ -22,7 +22,9 @@ body {
     text-align: center;
 
 }
-
+h1,h2 {
+    margin-top: 80px;
+}
 .sumary{
     margin-left: 40px;
 }
