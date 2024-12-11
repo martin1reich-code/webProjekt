@@ -15,16 +15,14 @@ body {
     background-color: #5a5a5a;
     padding: 20px;
     height: 100%;
-
+    z-index: 10;
     box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
 }
 .header {
     text-align: center;
 
 }
-.nav1{
-    display: flex;
-}
+
 .sumary{
     margin-left: 40px;
 }
