@@ -57,4 +57,20 @@
     margin-top: 10px;
     font-size: 14px;
 }
-  
+@media (max-width: 768px) {
+  .modal-content {
+      width: 100%; /* Širší obsah na mobilních zařízeních */
+      margin: 10% auto; /* Větší mezera nahoře */
+      padding: 15px; /* Menší okraje */
+  }
+
+  input,
+  button {
+      font-size: 14px; /* Menší text na mobilních zařízeních */
+      padding: 8px; /* Menší mezery */
+  }
+
+  .close {
+      font-size: 24px; /* Menší zavírací tlačítko */
+  }
+}
