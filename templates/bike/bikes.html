@@ -1,11 +1,15 @@
 {% extends 'main/index.html' %}
 
   {% block content %}
-        <div class="bikes-section">
+        <div class="bikes-section ">
+            {% if session['Role'] == 'employee' %}
+            <a  style=" color: white; text-decoration: none; font-weight: bold;" href="/addBike"> Přidat nové kolo</a>
+            {% endif %}
             <h2>Kola k zapůjčení</h2>
-            <div class="bikes-list">
+
+            <div class="bikes-list ">
                 {% for bike in bikes %}
-                <div class="bike">
+                <div class="bike grey-card">
                     <div>{{ bike['Name'] }}</div>
                     <img src="{{ url_for('static', filename=bike['Image']) }}" alt="Bike {{ bike['Name'] }}" >
 

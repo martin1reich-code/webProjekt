@@ -44,7 +44,7 @@
         <div class="nav-toggle" id="nav-toggle">
           <span>&#9776;</span> <!-- Hamburger menu -->
         </div>
-        
+        <div class="relativ" >
         <div class="nav" id="nav-menu">
           <div class="nav-item"><a href="/">Přehled</a></div><!-- znějakýho duvodu tu byl odkaz na /static nevim proč si ho sem dával -->
           <div class="nav-item"><a href="/bikes">Kola k zapůjčení</a></div>
@@ -52,20 +52,7 @@
           {% if session['Role'] == 'employee' %}
             <div class="nav-item" onclick="servisBar()"><a>Servis</a></div>
           {% endif %}
-            <div class="servis_slider" id="servis_slider" style="display: none;">
-            <div class="sumary">
-              <a href="/servis">Požadavek na Servis</a>
-            </div>
-            <div class="sumary">
-              <a href="/kontrola">Kontrola</a>
-            </div>
-            <div class="sumary">
-              <a href="/history">Historie</a>
-            </div>
-            <div class="sumary">
-              <a href="/addBike">Přidat nové kolo</a>
-            </div>
-          </div>
+
           <div class="login-register">
             {% if session.get('user_id') %}
               <a href="/profile">Profile</a>
@@ -76,10 +63,29 @@
             {% endif %}
           </div>
         </div>
+
+
+        <div class="servis_slider about-text" id="servis_slider" style="display: none;">
+            <div class="sumary">
+              <a href="/servise">Požadavek na Servis</a>
+            </div>
+            <div class="sumary">
+              <a href="/maintanence">Kontrola</a>
+            </div>
+            <div class="sumary">
+              <a href="/history">Historie</a>
+            </div>
+            <div class="sumary">
+              <a href="/addBike">Přidat nové kolo</a>
+            </div>
+          </div>
+
+          </div>
+
       </header>
         {% endblock navbar %} {% block content %}
 
-        <div class="about-section">
+        <div class="about-section ">
           <div class="about-text">
             <h2>O nás</h2>
             <p>
@@ -102,7 +108,7 @@
           <h2>Kola k zapůjčení</h2>
           <div class="bikes-list">
             {% for bike in bikes %}
-            <div class="bike">
+            <div class="bike grey-card"> <!-- nevim co je lepsi   white-card-->
               <div>{{ bike['Name'] }}</div>
               <img
                 src="{{ url_for('static', filename=bike['Image']) }}"

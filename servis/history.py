@@ -59,7 +59,7 @@ class History:
 
         sql = """
                 SELECT 
-                    ID_rental, StartDate,EndDate,PaymentMethod,Price,ID_user,ID_bike
+                    ID_rental, StartDate,EndDate,PaymentMethod,Price,ID_user,ID_bike,Status
                 FROM Rental
                 
     

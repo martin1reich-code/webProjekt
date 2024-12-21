@@ -16,7 +16,7 @@ class BikeDetail:
     def insert_transaction(stratDate, endDate, PaymentMethod, Price, id_user, id_bike):
         db = get_db()
 
-        sql = 'INSERT INTO Rental (StartDate, EndDate, PaymentMethod, Price, ID_user, ID_bike) VALUES (?, ?, ?, ?, ?, ?)'
-        arguments = [stratDate, endDate, PaymentMethod, Price, id_user, id_bike]
+        sql = 'INSERT INTO Rental (StartDate, EndDate, PaymentMethod, Price, ID_user, ID_bike,Status) VALUES (?, ?, ?, ?, ?, ?,?)'
+        arguments = [stratDate, endDate, PaymentMethod, Price, id_user, id_bike,"neukončen"]
         db.execute(sql, arguments)
         db.commit()

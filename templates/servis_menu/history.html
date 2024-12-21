@@ -27,7 +27,7 @@
     </thead>
 {% for rent in rented_bikes %}
     <tbody>
-
+        {% if rent['Status'] == 'ukončen' %}
 
         <tr>
             <td>{{rent['ID_rental']}}</td>
@@ -38,6 +38,7 @@
             <td>{{rent['ID_user']}}</td>
             <td>{{rent['ID_bike']}}</td>
         </tr>
+        {% endif %}
     </tbody>
     {% endfor %}
 </table>
@@ -60,7 +61,7 @@
 {% for one in mounth %}
     <tbody>
 
-
+        {% if rent['Status'] == 'ukončen' %}
         <tr>
             <td>{{one['ID_rental']}}</td>
             <td>{{one['StartDate']}}</td>
@@ -70,6 +71,7 @@
             <td>{{one['ID_user']}}</td>
             <td>{{one['ID_bike']}}</td>
         </tr>
+        {% endif %}
     </tbody>
     {% endfor %}
 </table>

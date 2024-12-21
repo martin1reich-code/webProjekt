@@ -35,8 +35,10 @@ CREATE TABLE Rental (
     Price REAL NOT NULL,
     ID_user INTEGER NOT NULL,
     ID_bike INTEGER NOT NULL,
+    Status text not null,
     FOREIGN KEY (ID_user) REFERENCES User(ID_user),
     FOREIGN KEY (ID_bike) REFERENCES Bike(ID_bike)
+
 );
 
 CREATE TABLE Servis_Request (
@@ -87,18 +89,18 @@ INSERT INTO Bike (ID_bike, Name, Year, Description, Status, Image,Price) VALUES
 (8, 'Kids Fun Bike', 2021, 'Bezpečné a snadno ovladatelné dětské kolo.', 'Available', 'images/8.webp',500);
 
 --flask init-db
-INSERT INTO Rental (StartDate, EndDate, PaymentMethod, Price, ID_user, ID_bike)
+INSERT INTO Rental (StartDate, EndDate, PaymentMethod, Price, ID_user, ID_bike, Status)
 VALUES
-    ('2024-01-01', '2024-01-03', 'Credit Card', 700.00, 1, 2),
-    ('2024-01-05', '2024-01-07', 'Cash', 400.00, 1, 3),
-    ('2024-01-10', '2024-01-12', 'PayPal', 700.00, 1, 4),
-    ('2024-02-01', '2024-02-05', 'Credit Card', 1000.00, 2, 5),
-    ('2024-02-10', '2024-02-15', 'Cash', 1500.00, 1, 8),
-    ('2024-03-01', '2024-03-03', 'Credit Card', 500.00, 1, 2),
-    ('2024-03-05', '2024-03-08', 'PayPal', 600.00, 1, 3),
-    ('2024-03-10', '2024-03-12', 'Cash', 450.00, 1, 4),
-    ('2024-04-01', '2024-04-04', 'Credit Card', 1200.00, 1, 5),
-    ('2024-04-10', '2024-04-13', 'PayPal', 900.00, 1, 1);
+    ('2024-01-01', '2024-01-03', 'Credit Card', 700.00, 1, 2, 'ukončen'),
+    ('2024-01-05', '2024-01-07', 'Cash', 400.00, 1, 3, 'ukončen'),
+    ('2024-01-10', '2024-01-12', 'PayPal', 700.00, 1, 4, 'ukončen'),
+    ('2024-02-01', '2024-02-05', 'Credit Card', 1000.00, 2, 5, 'ukončen'),
+    ('2024-02-10', '2024-02-15', 'Cash', 1500.00, 1, 8, 'ukončen'),
+    ('2024-03-01', '2024-03-03', 'Credit Card', 500.00, 1, 2, 'ukončen'),
+    ('2024-03-05', '2024-03-08', 'PayPal', 600.00, 1, 3, 'ukončen'),
+    ('2024-03-10', '2024-03-12', 'Cash', 450.00, 1, 4, 'ukončen'),
+    ('2024-04-01', '2024-04-04', 'Credit Card', 1200.00, 1, 5, 'ukončen'),
+    ('2024-04-10', '2024-04-13', 'PayPal', 900.00, 1, 1, 'ukončen');
 
 INSERT INTO Servis_Request (ProblemDescription, RequestDate, ID_bike, State)
 VALUES
