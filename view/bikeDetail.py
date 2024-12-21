@@ -39,9 +39,9 @@ def page(bike_id):
             return redirect(url_for('bikeDetail.page', bike_id=bike_id))
 
 
-        if len(Employe.test_rentals(request.form['od'],request.form['do'])) == 0:
+        #if len(Employe.test_rentals(request.form['od'],request.form['do'])) == 0
 
-            BikeDetail.insert_transaction(
+        BikeDetail.insert_transaction(
                     stratDate=request.form['od'],
                     endDate=request.form['do'],
                     PaymentMethod=request.form['options'],
@@ -49,9 +49,9 @@ def page(bike_id):
                     id_user=user_id,
                     id_bike=bike_id
                 )
-            flash('✅ Půjčka zarezervována', 'success')
-            return redirect(url_for('bikeDetail.page', bike_id=bike_id))
-        else:
-            flash('Kolo je již v tomto datu zabrané', 'error')
+        flash('✅ Půjčka zarezervována', 'success')
+        return redirect(url_for('bikeDetail.page', bike_id=bike_id))
+        #else:
+            #flash('Kolo je již v tomto datu zabrané', 'error')
 
     return render_template('bike/bikeDetail.html',bike=bike)

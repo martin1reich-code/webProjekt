@@ -77,3 +77,20 @@ class Employe:
         # Převedení každého řádku na slovník a vrácení výsledků
         return [dict(row) for row in rows]
 
+    @staticmethod
+    def update_rental_status_to_completed(rental_id):
+        try:
+            db = get_db()
+
+            sql = 'UPDATE Rental SET Status = ? WHERE ID_rental = ?'
+            arguments = ["ukončen", rental_id]
+            db.execute(sql, arguments)
+            db.commit()
+
+            return "Status updated to completed."
+
+        except Exception as e:
+
+            print(f"Error updating rental status: {e}")
+
+            return "Error updating status"

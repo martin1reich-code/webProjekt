@@ -12,6 +12,7 @@ history=Blueprint('history', __name__)
 @auth.login_required
 @auth.roles_required('employee')
 def history_page():
+    table = Employe.get_all()
     money_list=History.get_money()
     money = sum(row['Price'] for row in money_list)
 
@@ -25,7 +26,7 @@ def history_page():
         mounth=Employe.get_rentals(request.form['options'])
 
         return render_template('servis_menu/history.html',money=money,moust_rented_bike=moust_rented_bike,
-                           moust_rented_bikes=moust_rented_bikes,rented_bikes=rented_bikes,mounth=mounth)
+                           moust_rented_bikes=moust_rented_bikes,rented_bikes=rented_bikes,mounth=mounth,table=table)
 
     return render_template('servis_menu/history.html',money=money,moust_rented_bike=moust_rented_bike,
-                           moust_rented_bikes=moust_rented_bikes,rented_bikes=rented_bikes,mounth=mounth )
+                           moust_rented_bikes=moust_rented_bikes,rented_bikes=rented_bikes,mounth=mounth,table=table )

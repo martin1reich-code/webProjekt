@@ -13,12 +13,15 @@
 
 
 <div class="about-text  ">
-<form class="fform tabF" action="/servise" method="POST">
-        <div class="formT">
-            <label for="id_kola_pozadavek_servis">id_kola:</label>
-            <input type="text" id="id_kola_pozadavek_servis" name="id_kola_pozadavek_servis" required />
-        </div>
 
+
+
+
+
+
+
+
+<form class="fform tabF"  method="POST">
 
 
         <div class=" formT" style="margin-left: 8em">
@@ -32,40 +35,11 @@
     </form>
 </div>
 
-    <h2 class="nadpis">Historie požadavků</h2>
-    <div class="about-text  ">
-
-        <table class="table-history tab">
-    <!-- Hlavička tabulky -->
-    <thead>
-        <tr>
-            <th>ID Servis</th>
-            <th>Popis problému</th>
-            <th>Datum žádosti</th>
-            <th>ID kola</th>
-            <th>Stav</th>
-        </tr>
-    </thead>
-    <!-- Tělo tabulky -->
-            {%for one in table%}
-    <tbody>
-
-        <tr>
-            <td>{{ one['ID_servis'] }}</td>
-            <td>{{ one['ProblemDescription'] }}</td>
-            <td>{{ one['RequestDate'] }}</td>
-            <td>{{ one['ID_bike'] }}</td>
-            <td>{{ one['State'] }}</td>
-        </tr>
-    </tbody>
-            {%endfor%}
-</table>
 
 
 
 
-    </div>
-    </div>
+
 
 
 

@@ -7,6 +7,58 @@
 {% from 'macros/form.html' import form_field, form_inline_field, form_submit with context %}
 
 {% block content %}
+<h2 class="nadpis">Aktualni pujcky</h2>
+<div class="about-text">
+<div class="all">
+    <table  class="table-history" >
+
+    <thead>
+        <tr>
+            <td>ID půjčky</td>
+            <td>Začátek</td>
+            <td>Konec</td>
+            <td>Platební metoda</td>
+            <td>Cena</td>
+            <td>ID uživatele</td>
+            <td>ID kola</td>
+            <td>Ukončení</td>
+        </tr>
+    </thead>
+{% for rent in rented_bikes %}
+    <tbody>
+        {% if rent['Status'] == 'neukončen' %}
+
+        <tr>
+            <td>{{rent['ID_rental']}}</td>
+            <td>{{rent['StartDate']}}</td>
+            <td>{{rent['EndDate']}}</td>
+            <td>{{rent['PaymentMethod']}}</td>
+            <td>{{rent['Price']}}</td>
+            <td>{{rent['ID_user']}}</td>
+            <td>{{rent['ID_bike']}}</td>
+            <td>
+                <a href="/end/{{rent['ID_rental']}}">Ukončení</a>
+                <a href="/servise/{{rent['ID_bike']}},{{rent['ID_rental']}}">se serivsem</a>
+            </td>
+        </tr>
+        {% endif %}
+    </tbody>
+    {% endfor %}
+</table>
+</div>
+    </div>
+
+
+
+
+
+
+
+
+
+
+
+
 <h2 class="nadpis"> Historie půjčených kol</h2>
 <div class="about-text historyBuble" >
 
@@ -146,4 +198,39 @@
     </div>
 
 </div>
+
+<h2 class="nadpis">Historie požadavků</h2>
+    <div class="about-text  ">
+
+        <table class="table-history tab">
+    <!-- Hlavička tabulky -->
+    <thead>
+        <tr>
+            <th>ID Servis</th>
+            <th>Popis problému</th>
+            <th>Datum žádosti</th>
+            <th>ID kola</th>
+            <th>Stav</th>
+        </tr>
+    </thead>
+    <!-- Tělo tabulky -->
+            {%for one in table%}
+    <tbody>
+
+        <tr>
+            <td>{{ one['ID_servis'] }}</td>
+            <td>{{ one['ProblemDescription'] }}</td>
+            <td>{{ one['RequestDate'] }}</td>
+            <td>{{ one['ID_bike'] }}</td>
+            <td>{{ one['State'] }}</td>
+        </tr>
+    </tbody>
+            {%endfor%}
+</table>
+
+
+
+
+    </div>
+    </div>
 {% endblock %}
