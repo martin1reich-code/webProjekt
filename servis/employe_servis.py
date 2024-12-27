@@ -4,11 +4,11 @@ from servis.history import History
 
 class Employe:
     @staticmethod
-    def insert_maintance( Description,State, date,ID_servis):
+    def insert_maintance( Description,date,ID_servis):
         db = get_db()
 
         sql = 'INSERT INTO Maintenance ( Description,State, Date,ID_servis) VALUES ( ?,?, ?, ?)'
-        arguments = [ Description,State, date,ID_servis]
+        arguments = [ Description,'dokonceno', date,ID_servis]
         db.execute(sql, arguments)
         db.commit()
 
@@ -39,21 +39,42 @@ class Employe:
         db.execute(sql, arguments)
         db.commit()
 
-    @staticmethod
-    def get_rentals(month):
-        db = get_db()
-        if month == "0":
-            return None
-        else:
 
+    @staticmethod
+    def get_rentals(month_from, month_to):
+        db = get_db()
+
+        # Pokud nejsou zadány konkrétní měsíce, vrátíme všechny záznamy
+        if month_from == "0" and month_to == "0":
+            sql = """
+            SELECT * 
+            FROM Rental
+            """
+            rows = db.execute(sql).fetchall()
+            return [dict(row) for row in rows]
+
+        # Získání rozsahu měsíců (například od 3 do 6)
+        month_from = int(month_from)
+        month_to = int(month_to)
+
+        # Pokud je pouze jeden měsíc
+        if month_from == month_to:
             sql = """
             SELECT * 
             FROM Rental
             WHERE strftime('%m', StartDate) = ?
             """
-            rows = db.execute(sql, (f"{int(month):02}",)).fetchall()
-        # Převedení každého řádku na slovník
+            rows = db.execute(sql, (f"{month_from:02}",)).fetchall()
             return [dict(row) for row in rows]
+
+        # Pokud je rozsah měsíců
+        sql = """
+        SELECT * 
+        FROM Rental
+        WHERE strftime('%m', StartDate) BETWEEN ? AND ?
+        """
+        rows = db.execute(sql, (f"{month_from:02}", f"{month_to:02}")).fetchall()
+        return [dict(row) for row in rows]
 
 
     @staticmethod
@@ -94,3 +115,12 @@ class Employe:
             print(f"Error updating rental status: {e}")
 
             return "Error updating status"
+
+    @staticmethod
+    def update_servis_request_state(ID_servis):
+        db = get_db()
+
+        sql = 'UPDATE Servis_Request SET State = ? WHERE ID_servis = ?'
+        arguments = ["dokončeno", ID_servis]
+        db.execute(sql, arguments)
+        db.commit()

@@ -11,15 +11,15 @@ maintance=Blueprint('maintance', __name__)
 @maintance.route("/", methods=['GET', 'POST'])
 @auth.login_required
 @auth.roles_required('employee')
-def page():
+def page(ID_servis):
     if request.method == 'POST':
         Employe.insert_maintance(
                                  Description=request.form['Komentař'],
-                                 State=request.form['options'],
-                                 date=datetime.now().date(),
-                                 ID_servis=request.form['id_pžadavku']
-                                    )
 
+                                 date=datetime.now().date(),
+                                 ID_servis=ID_servis
+                                    )
+        Employe.update_servis_request_state(ID_servis)
         flash('✅ kontrola zadana', 'success')
-        return redirect(url_for('maintance.page'))
-    return render_template('servis_menu/maintenance.html')
+        return redirect(url_for('history.history_page'))
+    return render_template('servis_menu/maintenance.html',ID_servis=ID_servis)

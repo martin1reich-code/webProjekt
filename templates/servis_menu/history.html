@@ -59,7 +59,8 @@
 
 
 
-<h2 class="nadpis"> Historie půjčených kol</h2>
+
+
 <div class="about-text historyBuble" >
 
     {% if mounth == None%}
@@ -111,9 +112,11 @@
         </tr>
     </thead>
 {% for one in mounth %}
+
     <tbody>
 
-        {% if rent['Status'] == 'ukončen' %}
+        {% if one['Status'] == 'ukončen'  %}
+
         <tr>
             <td>{{one['ID_rental']}}</td>
             <td>{{one['StartDate']}}</td>
@@ -123,39 +126,65 @@
             <td>{{one['ID_user']}}</td>
             <td>{{one['ID_bike']}}</td>
         </tr>
+
         {% endif %}
     </tbody>
     {% endfor %}
+
 </table>
 </div>
     {% endif %}
 
 
     <div   style="display: flex;  justify-content: space-around ;padding-top: 20px;">
-        <form action="/history" method="post" style="display: flex">
-             <div class=" formT" >
-            <label  for="options" style="text-align: end">Za měsíc:</label>
-            <select  name="options" id="options">
-                 <option value="0">Všechny</option>
-        <option value="1">Leden</option>
-        <option value="2">Únor</option>
-        <option value="3">Březen</option>
-        <option value="4">Duben</option>
-        <option value="5">Květen</option>
-        <option value="6">Červen</option>
-        <option value="7">Červenec</option>
-        <option value="8">Srpen</option>
-        <option value="9">Září</option>
-        <option value="10">Říjen</option>
-        <option value="11">Listopad</option>
-        <option value="12">Prosinec</option>
-    </select>
-    <button type="submit">Filtrovat</button>
-    </div>
+        <div style="display: flex; justify-content: space-around; padding-top: 20px;">
+    <form action="/history" method="post" style="display: flex">
+        <div class="formT">
+            <label for="month_from" style="text-align: end">Od měsíce:</label>
+            <select name="month_from" id="month_from">
+                <option value="0">Všechny</option>
+                <option value="1">Leden</option>
+                <option value="2">Únor</option>
+                <option value="3">Březen</option>
+                <option value="4">Duben</option>
+                <option value="5">Květen</option>
+                <option value="6">Červen</option>
+                <option value="7">Červenec</option>
+                <option value="8">Srpen</option>
+                <option value="9">Září</option>
+                <option value="10">Říjen</option>
+                <option value="11">Listopad</option>
+                <option value="12">Prosinec</option>
+            </select>
+        </div>
 
-        </form>
+        <div class="formT" style="margin-left: 10px;">
+            <label for="month_to" style="text-align: end">Do měsíce:</label>
+            <select name="month_to" id="month_to">
+                <option value="0">Všechny</option>
+                <option value="1">Leden</option>
+                <option value="2">Únor</option>
+                <option value="3">Březen</option>
+                <option value="4">Duben</option>
+                <option value="5">Květen</option>
+                <option value="6">Červen</option>
+                <option value="7">Červenec</option>
+                <option value="8">Srpen</option>
+                <option value="9">Září</option>
+                <option value="10">Říjen</option>
+                <option value="11">Listopad</option>
+                <option value="12">Prosinec</option>
+            </select>
+        </div>
+
+        <button type="submit" style="margin-left: 10px;">Filtrovat</button>
+    </form>
+</div>
     </div>
 </div>
+
+
+
 <h2 class="nadpis"> Statistiky</h2>
 <div class="about-text historyBuble" style="margin-top: 30px;">
 <h2>Příjmy z půjčování kol.</h2>
@@ -222,7 +251,13 @@
             <td>{{ one['ProblemDescription'] }}</td>
             <td>{{ one['RequestDate'] }}</td>
             <td>{{ one['ID_bike'] }}</td>
-            <td>{{ one['State'] }}</td>
+            <td>{% if  one['State']  == 'čekajíci' %}
+
+                <a href="/maintanence/{{one['ID_servis'] }}">  {{ one['State'] }}</a>
+                {% else %}
+                    {{ one['State'] }}
+                {% endif %}
+            </td>
         </tr>
     </tbody>
             {%endfor%}

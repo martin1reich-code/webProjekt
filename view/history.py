@@ -22,8 +22,10 @@ def history_page():
     rented_bikes=History.rented_bikes()
 
     mounth=None
+
     if request.method == 'POST':
-        mounth=Employe.get_rentals(request.form['options'])
+
+        mounth=Employe.get_rentals(request.form.get('month_from'),request.form.get('month_to'))
 
         return render_template('servis_menu/history.html',money=money,moust_rented_bike=moust_rented_bike,
                            moust_rented_bikes=moust_rented_bikes,rented_bikes=rented_bikes,mounth=mounth,table=table)
