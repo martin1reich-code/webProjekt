@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link
+    rel="stylesheet"
+    type="text/css"
+    href="{{url_for('static', filename='style/register.css')}}"
+  />
+    <title>Registrace</title>
+  </head>
+  <body>
+    {% extends 'main/index.html' %}
+    {% block content %}
+    <div class="container">
+      <h1>Vytvořit zaměstnance</h1>
+      <div class="table">
+        <form action="/register_employee" method="post" class="register_employee">
+          <div class="form-group">
+            <label for="jmeno">Jméno:</label>
+            <input type="text" id="jmeno" name="jmeno" required />
+          </div>
+
+          <div class="form-group">
+            <label for="prijmeni">Příjmení:</label>
+            <input type="text" id="prijmeni" name="prijmeni" required />
+          </div>
+
+          <div class="form-group">
+            <label for="login">Login:</label>
+            <input type="text" id="login" name="login" required />
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" required />
+          </div>
+
+          <div class="form-group">
+            <label for="cislo_telefonu">Číslo telefonu:</label>
+            <input
+              type="tel"
+              id="cislo_telefonu"
+              name="cislo_telefonu"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="heslo">Heslo:</label>
+            <input type="password" id="heslo" name="heslo" required />
+          </div>
+          <div class="form-group">
+          <label for="role">Vyberte roli:</label>
+          <select name="role" id="role" required>
+              <option value="customer">Zákazník</option>
+              <option value="employee">Zaměstnanec</option>
+              <option value="admin">Administrátor</option>
+          </select>
+        </div>
+          </div>
+          <br /><br />
+          <button type="submit">Potvrdit</button>
+        </form>
+      </div>
+    </div>
+    {% endblock %}
+    
+  </body>
+</html>
