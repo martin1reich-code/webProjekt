@@ -7,8 +7,8 @@
 {% from 'macros/form.html' import form_field, form_inline_field, form_submit with context %}
 
 {% block content %}
-<h2 class="nadpis">Aktualni pujcky</h2>
-<div class="about-text">
+<h2 class="nadpis">Aktualni půjčky</h2>
+<div class="about-text" style="padding-bottom: 50px; padding-top: 50px;">
 <div class="all">
     <table  class="table-history" >
 
@@ -37,8 +37,8 @@
             <td>{{rent['ID_user']}}</td>
             <td>{{rent['ID_bike']}}</td>
             <td>
-                <a href="/end/{{rent['ID_rental']}}">Ukončení</a>
-                <a href="/servise/{{rent['ID_bike']}},{{rent['ID_rental']}}">se serivsem</a>
+                <a style="color: white" href="/end/{{rent['ID_rental']}}">Ukončení</a><br><br>
+                <a style="color: white" href="/servise/{{rent['ID_bike']}},{{rent['ID_rental']}}">Servis</a>
             </td>
         </tr>
         {% endif %}
@@ -60,8 +60,8 @@
 
 
 
-
-<div class="about-text historyBuble" >
+<h2 class="nadpis">Historie půjčených kol</h2>
+<div class="about-text historyBuble"  >
 
     {% if mounth == None%}
         <div class="all">
@@ -186,7 +186,7 @@
 
 
 <h2 class="nadpis"> Statistiky</h2>
-<div class="about-text historyBuble" style="margin-top: 30px;">
+<div class="about-text historyBuble" style="margin-top: 30px;padding-bottom: 50px; padding-top: 1px;">
 <h2>Příjmy z půjčování kol.</h2>
     {{money}} Kč
 
@@ -253,7 +253,7 @@
             <td>{{ one['ID_bike'] }}</td>
             <td>{% if  one['State']  == 'čekajíci' %}
 
-                <a href="/maintanence/{{one['ID_servis'] }}">  {{ one['State'] }}</a>
+                <a style="color: white" href="/maintanence/{{one['ID_servis'] }}">  {{ one['State'] }}</a>
                 {% else %}
                     {{ one['State'] }}
                 {% endif %}

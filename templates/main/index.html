@@ -51,7 +51,7 @@
               <div class="nav-item"><a href="/bikes">Kola k zapůjčení</a></div>
               <!-- Podmínka pro zobrazení pouze pro admina -->
               {% if session['Role'] == 'employee' %}
-              <div class="nav-item" onclick="servisBar()"><a>Servis</a></div>
+              <a href="/history">Historie</a>
               {% endif %}
 
               <div class="login-register">
