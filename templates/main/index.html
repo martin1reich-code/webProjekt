@@ -16,15 +16,14 @@
       type="text/css"
       href="{{url_for('static', filename='style/login.css')}}"
     />
-    <link 
-      rel="stylesheet" 
-      type="text/css" 
-      href="{{ url_for('static', filename='style/mobile.css') }}" 
+    <link
+      rel="stylesheet"
+      type="text/css"
+      href="{{ url_for('static', filename='style/mobile.css') }}"
       media="screen and (max-width: 768px)"
     />
   </head>
   <body>
-
     <div id="flash-messages" class="flash-messages">
       {% with messages = get_flashed_messages(with_categories=true) %} {% if
       messages %}
@@ -39,49 +38,57 @@
 
     <div class="container">
       <div>
-      <h1 style="text-align: center">Půjčovna kol</h1>
-      <header>
-        <div class="nav-toggle" id="nav-toggle">
-          <span>&#9776;</span> <!-- Hamburger menu -->
-        </div>
-        <div class="relativ" >
-        <div class="nav" id="nav-menu">
-          <div class="nav-item"><a href="/">Přehled</a></div><!-- znějakýho duvodu tu byl odkaz na /static nevim proč si ho sem dával -->
-          <div class="nav-item"><a href="/bikes">Kola k zapůjčení</a></div>
-          <!-- Podmínka pro zobrazení pouze pro admina -->
-          {% if session['Role'] == 'employee' %}
-            <div class="nav-item" onclick="servisBar()"><a>Servis</a></div>
-          {% endif %}
-
-          <div class="login-register">
-            {% if session.get('user_id') %}
-              <a href="/profile">Profile</a>
-              <a href="/logout">Logout</a>
-            {% else %}
-              <a href="javascript:void(0);" onclick="openLoginModal()">Login</a>
-              <a href="{{ url_for('registration.register') }}">Registrace</a>
-            {% endif %}
+        <h1 style="text-align: center">Půjčovna kol</h1>
+        <header>
+          <div class="nav-toggle" id="nav-toggle">
+            <span>&#9776;</span>
+            <!-- Hamburger menu -->
           </div>
-        </div>
+          <div class="relativ">
+            <div class="nav" id="nav-menu">
+              <div class="nav-item"><a href="/">Přehled</a></div>
+              <!-- znějakýho duvodu tu byl odkaz na /static nevim proč si ho sem dával -->
+              <div class="nav-item"><a href="/bikes">Kola k zapůjčení</a></div>
+              <!-- Podmínka pro zobrazení pouze pro admina -->
+              {% if session['Role'] == 'employee' %}
+              <div class="nav-item" onclick="servisBar()"><a>Servis</a></div>
+              {% endif %}
 
-
-        <div class="servis_slider about-text" id="servis_slider" style="display: none;">
-
-            <div class="sumary">
-              <a href="/maintanence">Kontrola</a>
+              <div class="login-register">
+                {% if session.get('user_id') %} {% if session['Role'] ==
+                'employee' %}
+                <a href="{{ url_for('registration.register_employee') }}"
+                  >Registrace zaměstnanců</a
+                >
+                {% endif %}
+                <a href="/profile">Profile</a>
+                <a href="/logout">Logout</a>
+                {% else %}
+                <a href="javascript:void(0);" onclick="openLoginModal()"
+                  >Login</a
+                >
+                <a href="{{ url_for('registration.register') }}">Registrace</a>
+                {% endif %}
+              </div>
             </div>
-            <div class="sumary">
-              <a href="/history">Historie</a>
+
+            <div
+              class="servis_slider about-text"
+              id="servis_slider"
+              style="display: none"
+            >
+              <div class="sumary">
+                <a href="/maintanence">Kontrola</a>
+              </div>
+              <div class="sumary">
+                <a href="/history">Historie</a>
+              </div>
             </div>
-
           </div>
-
-          </div>
-
-      </header>
+        </header>
         {% endblock navbar %} {% block content %}
 
-        <div class="about-section ">
+        <div class="about-section">
           <div class="about-text">
             <h2>O nás</h2>
             <p>
@@ -104,7 +111,8 @@
           <h2>Kola k zapůjčení</h2>
           <div class="bikes-list">
             {% for bike in bikes %}
-            <div class="bike grey-card"> <!-- nevim co je lepsi   white-card-->
+            <div class="bike grey-card">
+              <!-- nevim co je lepsi   white-card-->
               <div>{{ bike['Name'] }}</div>
               <img
                 src="{{ url_for('static', filename=bike['Image']) }}"
@@ -118,9 +126,7 @@
         </div>
       </div>
 
-      {% endblock content %}
-
-    {% block footer %}
+      {% endblock content %} {% block footer %}
       <div class="footer about-text">
         <div>
           <strong>Otevírací doba</strong>
@@ -157,7 +163,7 @@
           <input type="password" id="password" name="password" required />
 
           <button type="submit">Login</button>
-          <br>
+          <br />
           <a href="{{url_for('home.page')}}">Go back</a>
         </form>
         {% if login_error %}
@@ -168,19 +174,6 @@
     <script src="{{ url_for('static', filename='javascript/modal.js') }}"></script>
     <script src="{{ url_for('static', filename='javascript/flash_message.js') }}"></script>
     <script src="{{ url_for('static', filename='javascript/mobile.js') }}"></script>
-
-  <script>
-    function servisBar() {
-  const slider = document.getElementById("servis_slider");
-
-  // Přepnutí viditelnosti slideru
-  if (slider.style.display === "none") {
-    slider.style.display = "block"; // Zobrazit
-  } else {
-    slider.style.display = "none"; // Skrýt
-  }
-}
-
-    </script>
+    <script src="{{ url_for('static', filename='javascript/slider.js') }}"></script>
   </body>
 </html>

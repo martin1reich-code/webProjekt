@@ -22,7 +22,7 @@ app.config.from_object('config')
 database.init_app(app)
 
 app.register_blueprint(home, url_prefix='/')
-app.register_blueprint(registration, url_prefix='/register')
+app.register_blueprint(registration, url_prefix='/')
 app.register_blueprint(log_in, url_prefix='/login')
 app.register_blueprint(profile, url_prefix='/profile')
 app.register_blueprint(logout, url_prefix='/logout')
