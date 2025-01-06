@@ -1,7 +1,6 @@
 from urllib import request
 from flask import Flask, render_template,url_for,request,redirect,flash,session,Blueprint
 from servis.register import Register
-from database.database import get_db
 from functools import wraps
 
 registration=Blueprint('registration', __name__)
