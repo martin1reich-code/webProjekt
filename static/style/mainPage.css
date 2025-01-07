@@ -35,7 +35,7 @@ h1,h2 {
 .login-register {
     display: flex;
     justify-content: space-between;
-
+    align-items: center;
 
 }
 .login-register a{
@@ -48,19 +48,25 @@ h1,h2 {
 }
 .nav{
     display: flex;
-    justify-content: space-around;
-    padding: 10px 0;
+    justify-content: space-between;
+    align-items: center;
     background-color: rgba(0, 0, 0, 0.8);
+    padding: 10px 20px;
     border-radius: 10px;
-    cursor: pointer;
-    margin-left: 3em;
-    margin-right: 3em;
+    margin: 0 2em;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
 
+}
+.nav-item {
+    margin: 0 10px;
 }
 .nav a{
     color: white;
     text-decoration: none;
     font-weight: bold;
+    padding: 10px;
+    border-radius: 5px;
+    transition: background-color 0.3s ease;
 }
 .nav-toggle {
     display: none; /* Skryjeme hamburger menu na větších obrazovkách */
