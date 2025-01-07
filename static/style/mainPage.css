@@ -6,13 +6,13 @@ body {
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    background-color: #bcbcbc;
+    background-color: #1a1919;
     color: white;
 }
 .container {
     width: 100%;
     max-width: 1200px;
-    background-color: #5a5a5a;
+    background-color: #1a1919;
     padding: 20px;
     height: 100%;
     z-index: 10;
@@ -22,6 +22,10 @@ body {
     text-align: center;
 
 }
+.header img {
+    height: 50px;
+    margin-right: 10px;
+  }
 h1,h2 {
     margin-top: 80px;
 }
@@ -46,7 +50,7 @@ h1,h2 {
     display: flex;
     justify-content: space-around;
     padding: 10px 0;
-    background-color: rgba(255, 255, 255, 0.5);
+    background-color: rgba(0, 0, 0, 0.8);
     border-radius: 10px;
     cursor: pointer;
     margin-left: 3em;
@@ -301,6 +305,7 @@ button:hover {
     font-weight: bold;
 
 }
+
 
 
 
